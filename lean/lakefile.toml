@@ -1,0 +1,10 @@
+name = "DualSmale10"
+version = "0.2.0"
+defaultTargets = ["DualSmale10"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "DualSmale10"

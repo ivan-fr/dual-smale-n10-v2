@@ -1,0 +1,165 @@
+name: Verify Dual Smale Degree 10 (Pure Lean 4)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - 'paper/**'
+  pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - 'paper/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pure-kernel:
+    name: Build PureKernel & Stage1Certs (zero Mathlib)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake packages checkout
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/packages
+          key: lake-pkgs-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json') }}
+
+      - name: Build PureKernel and verify Stage1Certs in Lean 4 kernel
+        working-directory: lean
+        run: lake build DualSmale10.PureKernel DualSmale10.Stage1Certs
+
+      - name: Upload PureKernel & Stage1Certs build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pure-kernel-build
+          path: lean/.lake/build
+          retention-days: 3
+
+  verify-shards:
+    name: Verify Shards (group ${{ matrix.group }}/200)
+    needs: pure-kernel
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Lake packages checkout
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/packages
+          key: lake-pkgs-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json') }}
+
+      - name: Download PureKernel build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: pure-kernel-build
+          path: lean/.lake/build
+
+      - name: Verify size-balanced shard slice in Lean 4.36.0 kernel
+        working-directory: lean
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          TARGETS=$(python3 -c '
+          import glob, os
+          g = int(os.environ["GROUP"])
+          files = sorted(glob.glob("DualSmale10/Shards/*.lean"), key=lambda f: (-os.path.getsize(f), f))
+          mods = [f[:-5].replace("/", ".") for i, f in enumerate(files) if i % 200 == g]
+          print(" ".join(mods))
+          ')
+          echo "Group $GROUP targets ($(echo $TARGETS | wc -w) shards):"
+          echo "$TARGETS"
+          lake build $TARGETS
+
+      - name: Upload verified shard artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: shards-group-${{ matrix.group }}
+          path: |
+            lean/.lake/build/lib/lean/DualSmale10/Shards
+            lean/.lake/build/ir/DualSmale10/Shards
+          retention-days: 3
+
+  assemble-and-audit:
+    name: Assemble Complete Proof & Audit Axioms
+    needs: [pure-kernel, verify-shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Lake packages checkout
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/packages
+          key: lake-pkgs-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json') }}
+
+      - name: Fetch Mathlib olean cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Download PureKernel & Stage1Certs artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: pure-kernel-build
+          path: lean/.lake/build
+
+      - name: Download all 200 verified shard groups (4,012 shards)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shards-group-*
+          merge-multiple: true
+          path: lean/.lake/build
+
+      - name: Verify all 4,012 shard oleans are present and build DualSmale10
+        working-directory: lean
+        run: |
+          COUNT=$(ls .lake/build/lib/lean/DualSmale10/Shards/*.olean | wc -l)
+          echo "Downloaded verified shard oleans: $COUNT"
+          test "$COUNT" -eq 4012
+          lake build DualSmale10
+
+      - name: Audit zero sorryAx, zero native_decide (ofReduceBool), standard axioms only
+        working-directory: lean
+        run: |
+          lake env lean check_axioms.lean | tee axioms.log
+          grep -q "DualSmale.exists_invCrits_representation" axioms.log
+          grep -q "DualSmale.dual_smale_degree_10_polynomial" axioms.log
+          grep -q "DualSmale.dual_smale_degree_10_polynomial_strict" axioms.log
+          grep -q "DualSmale.dual_smale_degree_10_complete" axioms.log
+          if grep -E "sorryAx|ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
+          if grep -E "depends on axioms:" axioms.log | grep -vE "\[(propext, Classical\.choice, Quot\.sound|propext, Quot\.sound|Classical\.choice, Quot\.sound|propext|Quot\.sound)\]" ; then
+            echo "ERROR: Unexpected axiom detected!"
+            exit 1
+          fi
+          echo "All Lean 4 theorems verified with strictly standard axioms only."

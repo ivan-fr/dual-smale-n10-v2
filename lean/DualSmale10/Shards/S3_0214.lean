@@ -1,0 +1,20 @@
+import DualSmale10.PureKernel
+
+namespace DualSmale
+
+private def t4_0 : Polar4DTree := .splitR3 (.leaf2Pure 0 3) (.splitR2 (.leaf2Pure 0 3) (.splitT3 (.leaf2Pure 0 6) (.leaf2Pure 0 7)))
+private theorem c4_0 : checkPolar4DTree 1048576 ⟨0,796917,1048576,0,131072⟩ ⟨3,754974,1048576,524288,655360⟩ t4_0 = true := by decide +kernel
+private def t4_1 : Polar4DTree := .leaf2Pure 0 3
+private theorem c4_1 : checkPolar4DTree 1048576 ⟨0,796917,922746,0,131072⟩ ⟨3,754974,1048576,655360,786432⟩ t4_1 = true := by decide +kernel
+private def t4_2 : Polar4DTree := .leaf2Pure 0 3
+private theorem c4_2 : checkPolar4DTree 1048576 ⟨0,922746,1048576,0,131072⟩ ⟨3,754974,901775,655360,786432⟩ t4_2 = true := by decide +kernel
+private def t4_3 : Polar4DTree := .splitT3 (.splitR3 (.leaf2Pure 0 3) (.splitT2 (.leaf2Pure 0 6) (.leaf2Pure 0 5))) (.splitR3 (.leaf2Pure 0 3) (.splitT3 (.splitT2 (.leaf2Pure 0 6) (.leaf2Pure 0 5)) (.splitT2 (.leaf2Pure 0 7) (.leaf2Pure 0 5))))
+private theorem c4_3 : checkPolar4DTree 1048576 ⟨0,922746,1048576,0,131072⟩ ⟨3,901775,1048576,655360,786432⟩ t4_3 = true := by decide +kernel
+
+def s3_tree_0214 : Polar4DTree :=
+  .splitT3 (t4_0) (.splitR2 (t4_1) (.splitR3 (t4_2) (t4_3)))
+
+theorem s3_cert_0214 : checkPolar4DTree 1048576 ⟨0,796917,1048576,0,131072⟩ ⟨3,754974,1048576,524288,786432⟩ s3_tree_0214 = true :=
+  combine4_splitT3 (c4_0) (combine4_splitR2 (c4_1) (combine4_splitR3 (c4_2) (c4_3)))
+
+end DualSmale

@@ -1,0 +1,14 @@
+import DualSmale10.PureKernel
+
+namespace DualSmale
+
+private def t4_0 : Polar4DTree := .leaf2Pure 0 7
+private theorem c4_0 : checkPolar4DTree 1048576 ⟨0,859831,891288,753664,786432⟩ ⟨2,838860,922746,131072,196608⟩ t4_0 = true := by decide +kernel
+
+def s3_tree_0068 : Polar4DTree :=
+  t4_0
+
+theorem s3_cert_0068 : checkPolar4DTree 1048576 ⟨0,859831,891288,753664,786432⟩ ⟨2,838860,922746,131072,196608⟩ s3_tree_0068 = true :=
+  c4_0
+
+end DualSmale
