@@ -1,5 +1,7 @@
 # Dual Smale Mean Value Conjecture for Degree $n = 10$ — 100% Pure Lean 4 Kernel Proof
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663044.svg)](https://doi.org/10.5281/zenodo.24663044)
+
 **Author:** Ivan Besevic (ESIEE-IT, France) — `ivan.besevic@edu.esiee-it.fr` — ORCID [0009-0004-4124-1465](https://orcid.org/0009-0004-4124-1465)
 
 Complete, unconditional, **100% pure Lean 4.36.0 kernel proof** of the **Dual Smale Mean Value Conjecture** for all complex polynomials `P : ℂ[X]` of degree $n = 10$ — the first degree where $P(\zeta_1)$ vanishes strictly inside the open unit disk $\mathbb{D}$ — together with strict uniqueness of the extremal family $P_{10}(z) = \frac{1 - (1 - c z)^{10}}{10 c}$ and the general all-degree ($n \ge 2$) Fundamental Theorem of Algebra factorization bridge `DualSmale.exists_invCrits_representation` (`DualSmale10/PolynomialBridge.lean`):
