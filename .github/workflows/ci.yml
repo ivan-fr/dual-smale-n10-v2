@@ -49,14 +49,14 @@ jobs:
           retention-days: 3
 
   verify-shards:
-    name: Verify Shards (group ${{ matrix.group }}/200)
+    name: Verify Shards (group ${{ matrix.group }}/256)
     needs: pure-kernel
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
     steps:
       - uses: actions/checkout@v4
 
@@ -77,21 +77,39 @@ jobs:
           name: pure-kernel-build
           path: lean/.lake/build
 
-      - name: Verify size-balanced shard slice in Lean 4.36.0 kernel
+      - name: Verify size-balanced shard slice in Lean 4.36.0 kernel (bounded RAM)
         working-directory: lean
         env:
           GROUP: ${{ matrix.group }}
         run: |
-          TARGETS=$(python3 -c '
+          mapfile -t TARGETS < <(python3 -c '
           import glob, os
           g = int(os.environ["GROUP"])
           files = sorted(glob.glob("DualSmale10/Shards/*.lean"), key=lambda f: (-os.path.getsize(f), f))
-          mods = [f[:-5].replace("/", ".") for i, f in enumerate(files) if i % 200 == g]
-          print(" ".join(mods))
+          mods = [f[:-5].replace("/", ".") for i, f in enumerate(files) if i % 256 == g]
+          for m in mods:
+              print(m)
           ')
-          echo "Group $GROUP targets ($(echo $TARGETS | wc -w) shards):"
-          echo "$TARGETS"
-          lake build $TARGETS
+          TOTAL=${#TARGETS[@]}
+          echo "Group $GROUP: $TOTAL shards (CHUNK_LEAVES=1, Elab.async=false)"
+          START_ALL=$(date +%s)
+          # Run largest 4 shards in pairs (max 2 concurrent lean processes) and remaining in triples
+          # so 16 GB runner RAM stays well below 8 GB peak while saturating cores safely.
+          IDX=0
+          while [ "$IDX" -lt "$TOTAL" ]; do
+            if [ "$IDX" -lt 4 ]; then
+              BS=2
+            else
+              BS=3
+            fi
+            BATCH=("${TARGETS[@]:$IDX:$BS}")
+            T0=$(date +%s)
+            echo "[$(date -u +%H:%M:%S)] Building batch ($((IDX+1))..$((IDX+${#BATCH[@]}))/$TOTAL): ${BATCH[*]}"
+            lake build "${BATCH[@]}"
+            T1=$(date +%s)
+            echo "[$(date -u +%H:%M:%S)] Batch done in $((T1-T0))s (total elapsed $((T1-START_ALL))s)"
+            IDX=$((IDX + BS))
+          done
 
       - name: Upload verified shard artifacts
         uses: actions/upload-artifact@v4
@@ -131,7 +149,7 @@ jobs:
           name: pure-kernel-build
           path: lean/.lake/build
 
-      - name: Download all 200 verified shard groups (4,012 shards)
+      - name: Download all 256 verified shard groups (4,012 shards)
         uses: actions/download-artifact@v4
         with:
           pattern: shards-group-*

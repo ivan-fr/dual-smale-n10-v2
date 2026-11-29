@@ -1278,7 +1278,7 @@ fn build_quad_pair_parallel(q2: u8, q3: u8, pts_c: Arc<PtsSet>, stats: Arc<Stats
 // PART 5: CHUNKED (<= 8 LEAVES PER `decide +kernel`) SHARD & CERT EMITTER
 // ============================================================================
 
-const CHUNK_LEAVES: usize = 8;
+const CHUNK_LEAVES: usize = 1;
 
 fn fmt_int(x: i128) -> String {
     if x < 0 { format!("({})", x) } else { format!("{}", x) }

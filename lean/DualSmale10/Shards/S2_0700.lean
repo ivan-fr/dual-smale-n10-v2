@@ -2,104 +2,582 @@ import DualSmale10.PureKernel
 
 namespace DualSmale
 
-private def t6_0 : Polar6DTree := .splitT3 (.splitR4 (.leaf2Pure 0 4) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.splitR3 (.leaf2Pure 1 5) (.leaf3Combo ⟨-19,33⟩ ⟨1,23⟩ ⟨64,0⟩ ⟨0,0⟩ 6)))) (.splitR4 (.leaf2Pure 0 4) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.splitR3 (.leaf2Pure 1 5) (.leaf3Combo ⟨-32,42⟩ ⟨0,0⟩ ⟨64,13⟩ ⟨0,0⟩ 5))))
-private theorem c6_0 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_0 = true := by decide +kernel
+private def t6_0_s_t_0 : Polar6DTree := .leaf2Pure 0 4
+private theorem t6_0_s_c_0 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,904068,65536,98304⟩ t6_0_s_t_0 = true := by decide +kernel
+private def t6_0_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_0_s_c_1 : checkPolar6DTree ⟨0,922746,938474,196608,212992⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_1 = true := by decide +kernel
+private def t6_0_s_t_2 : Polar6DTree := .leaf2Pure 1 5
+private theorem t6_0_s_c_2 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_2 = true := by decide +kernel
+private def t6_0_s_t_3 : Polar6DTree := .leaf3Combo ⟨-19,33⟩ ⟨1,23⟩ ⟨64,0⟩ ⟨0,0⟩ 6
+private theorem t6_0_s_c_3 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_3 = true := by decide +kernel
+private def t6_0_s_t_4 : Polar6DTree := .leaf2Pure 0 4
+private theorem t6_0_s_c_4 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,904068,65536,98304⟩ t6_0_s_t_4 = true := by decide +kernel
+private def t6_0_s_t_5 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_0_s_c_5 : checkPolar6DTree ⟨0,922746,938474,196608,212992⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_5 = true := by decide +kernel
+private def t6_0_s_t_6 : Polar6DTree := .leaf2Pure 1 5
+private theorem t6_0_s_c_6 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,901775,927989,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_6 = true := by decide +kernel
+private def t6_0_s_t_7 : Polar6DTree := .leaf3Combo ⟨-32,42⟩ ⟨0,0⟩ ⟨64,13⟩ ⟨0,0⟩ 5
+private theorem t6_0_s_c_7 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,927989,954203,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_0_s_t_7 = true := by decide +kernel
+private def t6_0 : Polar6DTree := .splitT3 (.splitR4 (t6_0_s_t_0) (.splitR2 (t6_0_s_t_1) (.splitR3 (t6_0_s_t_2) (t6_0_s_t_3)))) (.splitR4 (t6_0_s_t_4) (.splitR2 (t6_0_s_t_5) (.splitR3 (t6_0_s_t_6) (t6_0_s_t_7))))
+private theorem c6_0 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_0 = true := combine6_splitT3 (combine6_splitR4 (t6_0_s_c_0) (combine6_splitR2 (t6_0_s_c_1) (combine6_splitR3 (t6_0_s_c_2) (t6_0_s_c_3)))) (combine6_splitR4 (t6_0_s_c_4) (combine6_splitR2 (t6_0_s_c_5) (combine6_splitR3 (t6_0_s_c_6) (t6_0_s_c_7))))
 private def t6_1 : Polar6DTree := .leaf2Pure 1 5
 private theorem c6_1 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,904068,65536,98304⟩ t6_1 = true := by decide +kernel
 private def t6_2 : Polar6DTree := .leaf3Combo ⟨-19,43⟩ ⟨3,11⟩ ⟨64,-2⟩ ⟨0,0⟩ 5
 private theorem c6_2 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_2 = true := by decide +kernel
-private def t6_3 : Polar6DTree := .splitT2 (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 7) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-40⟩ ⟨0,0⟩ 6)) (.splitR4 (.leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨-5,-49⟩ 6))) (.splitT4 (.splitR3 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-49⟩ ⟨0,0⟩ 5)) (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,-41⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-38⟩ ⟨0,0⟩ 6)))
-private theorem c6_3 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_3 = true := by decide +kernel
+private def t6_3_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 7
+private theorem t6_3_s_c_0 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_3_s_t_0 = true := by decide +kernel
+private def t6_3_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-40⟩ ⟨0,0⟩ 6
+private theorem t6_3_s_c_1 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_3_s_t_1 = true := by decide +kernel
+private def t6_3_s_t_2 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 6
+private theorem t6_3_s_c_2 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,928152,81920,98304⟩ t6_3_s_t_2 = true := by decide +kernel
+private def t6_3_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨-5,-49⟩ 6
+private theorem t6_3_s_c_3 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,928152,952237,81920,98304⟩ t6_3_s_t_3 = true := by decide +kernel
+private def t6_3_s_t_4 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4
+private theorem t6_3_s_c_4 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_3_s_t_4 = true := by decide +kernel
+private def t6_3_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-49⟩ ⟨0,0⟩ 5
+private theorem t6_3_s_c_5 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_3_s_t_5 = true := by decide +kernel
+private def t6_3_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,-41⟩ ⟨0,0⟩ 5
+private theorem t6_3_s_c_6 : checkPolar6DTree ⟨0,938474,946338,221184,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_3_s_t_6 = true := by decide +kernel
+private def t6_3_s_t_7 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-38⟩ ⟨0,0⟩ 6
+private theorem t6_3_s_c_7 : checkPolar6DTree ⟨0,946338,954203,221184,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_3_s_t_7 = true := by decide +kernel
+private def t6_3 : Polar6DTree := .splitT2 (.splitT4 (.splitR2 (t6_3_s_t_0) (t6_3_s_t_1)) (.splitR4 (t6_3_s_t_2) (t6_3_s_t_3))) (.splitT4 (.splitR3 (t6_3_s_t_4) (t6_3_s_t_5)) (.splitR2 (t6_3_s_t_6) (t6_3_s_t_7)))
+private theorem c6_3 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_3 = true := combine6_splitT2 (combine6_splitT4 (combine6_splitR2 (t6_3_s_c_0) (t6_3_s_c_1)) (combine6_splitR4 (t6_3_s_c_2) (t6_3_s_c_3))) (combine6_splitT4 (combine6_splitR3 (t6_3_s_c_4) (t6_3_s_c_5)) (combine6_splitR2 (t6_3_s_c_6) (t6_3_s_c_7)))
 private def t6_4 : Polar6DTree := .leaf2Pure 1 5
 private theorem c6_4 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,904068,65536,98304⟩ t6_4 = true := by decide +kernel
-private def t6_5 : Polar6DTree := .splitR2 (.leaf3Combo ⟨-23,39⟩ ⟨3,22⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT2 (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,-5⟩ ⟨0,-41⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-5⟩ ⟨0,-38⟩ ⟨0,0⟩ 6)) (.splitR3 (.leaf2Pure 1 5) (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨-1,-51⟩ ⟨0,0⟩ 5))) (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-41⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨0,-39⟩ 5)) (.leaf3Combo ⟨15,11⟩ ⟨64,-15⟩ ⟨-8,-53⟩ ⟨0,0⟩ 6)))
-private theorem c6_5 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_5 = true := by decide +kernel
-private def t6_6 : Polar6DTree := .splitR4 (.leaf2Pure 0 4) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT3 (.splitT2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 6) (.splitT4 (.leaf3Combo ⟨-49,64⟩ ⟨0,31⟩ ⟨31,4⟩ ⟨63,4⟩ 5) (.leaf3Combo ⟨-32,49⟩ ⟨2,22⟩ ⟨2,0⟩ ⟨64,0⟩ 5))) (.splitT2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT4 (.leaf3Combo ⟨-40,64⟩ ⟨2,31⟩ ⟨27,0⟩ ⟨63,0⟩ 5) (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 7)))))
-private theorem c6_6 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_6 = true := by decide +kernel
-private def t6_7 : Polar6DTree := .splitR4 (.leaf2Pure 0 4) (.splitT2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6) (.leaf3Combo ⟨-29,36⟩ ⟨0,35⟩ ⟨64,13⟩ ⟨0,0⟩ 6))
-private theorem c6_7 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_7 = true := by decide +kernel
+private def t6_5_s_t_0 : Polar6DTree := .leaf3Combo ⟨-23,39⟩ ⟨3,22⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_5_s_c_0 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_5_s_t_0 = true := by decide +kernel
+private def t6_5_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-5⟩ ⟨0,-41⟩ ⟨0,0⟩ 5
+private theorem t6_5_s_c_1 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_5_s_t_1 = true := by decide +kernel
+private def t6_5_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-5⟩ ⟨0,-38⟩ ⟨0,0⟩ 6
+private theorem t6_5_s_c_2 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_5_s_t_2 = true := by decide +kernel
+private def t6_5_s_t_3 : Polar6DTree := .leaf2Pure 1 5
+private theorem t6_5_s_c_3 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,927989,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_5_s_t_3 = true := by decide +kernel
+private def t6_5_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨-1,-51⟩ ⟨0,0⟩ 5
+private theorem t6_5_s_c_4 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,927989,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_5_s_t_4 = true := by decide +kernel
+private def t6_5_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-41⟩ 5
+private theorem t6_5_s_c_5 : checkPolar6DTree ⟨0,938474,946338,221184,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_5_s_t_5 = true := by decide +kernel
+private def t6_5_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨0,-39⟩ 5
+private theorem t6_5_s_c_6 : checkPolar6DTree ⟨0,946338,954203,221184,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_5_s_t_6 = true := by decide +kernel
+private def t6_5_s_t_7 : Polar6DTree := .leaf3Combo ⟨15,11⟩ ⟨64,-15⟩ ⟨-8,-53⟩ ⟨0,0⟩ 6
+private theorem t6_5_s_c_7 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_5_s_t_7 = true := by decide +kernel
+private def t6_5 : Polar6DTree := .splitR2 (t6_5_s_t_0) (.splitT2 (.splitT4 (.splitR2 (t6_5_s_t_1) (t6_5_s_t_2)) (.splitR3 (t6_5_s_t_3) (t6_5_s_t_4))) (.splitT4 (.splitR2 (t6_5_s_t_5) (t6_5_s_t_6)) (t6_5_s_t_7)))
+private theorem c6_5 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_5 = true := combine6_splitR2 (t6_5_s_c_0) (combine6_splitT2 (combine6_splitT4 (combine6_splitR2 (t6_5_s_c_1) (t6_5_s_c_2)) (combine6_splitR3 (t6_5_s_c_3) (t6_5_s_c_4))) (combine6_splitT4 (combine6_splitR2 (t6_5_s_c_5) (t6_5_s_c_6)) (t6_5_s_c_7)))
+private def t6_6_s_t_0 : Polar6DTree := .leaf2Pure 0 4
+private theorem t6_6_s_c_0 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_6_s_t_0 = true := by decide +kernel
+private def t6_6_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_6_s_c_1 : checkPolar6DTree ⟨0,922746,938474,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_6_s_t_1 = true := by decide +kernel
+private def t6_6_s_t_2 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 6
+private theorem t6_6_s_c_2 : checkPolar6DTree ⟨0,938474,954203,196608,204800⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,131072⟩ t6_6_s_t_2 = true := by decide +kernel
+private def t6_6_s_t_3 : Polar6DTree := .leaf3Combo ⟨-49,64⟩ ⟨0,31⟩ ⟨31,4⟩ ⟨63,4⟩ 5
+private theorem t6_6_s_c_3 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_6_s_t_3 = true := by decide +kernel
+private def t6_6_s_t_4 : Polar6DTree := .leaf3Combo ⟨-32,49⟩ ⟨2,22⟩ ⟨2,0⟩ ⟨64,0⟩ 5
+private theorem t6_6_s_c_4 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_6_s_t_4 = true := by decide +kernel
+private def t6_6_s_t_5 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_6_s_c_5 : checkPolar6DTree ⟨0,938474,954203,196608,204800⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_6_s_t_5 = true := by decide +kernel
+private def t6_6_s_t_6 : Polar6DTree := .leaf3Combo ⟨-40,64⟩ ⟨2,31⟩ ⟨27,0⟩ ⟨63,0⟩ 5
+private theorem t6_6_s_c_6 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_6_s_t_6 = true := by decide +kernel
+private def t6_6_s_t_7 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 7
+private theorem t6_6_s_c_7 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_6_s_t_7 = true := by decide +kernel
+private def t6_6 : Polar6DTree := .splitR4 (t6_6_s_t_0) (.splitR2 (t6_6_s_t_1) (.splitT3 (.splitT2 (t6_6_s_t_2) (.splitT4 (t6_6_s_t_3) (t6_6_s_t_4))) (.splitT2 (t6_6_s_t_5) (.splitT4 (t6_6_s_t_6) (t6_6_s_t_7)))))
+private theorem c6_6 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_6 = true := combine6_splitR4 (t6_6_s_c_0) (combine6_splitR2 (t6_6_s_c_1) (combine6_splitT3 (combine6_splitT2 (t6_6_s_c_2) (combine6_splitT4 (t6_6_s_c_3) (t6_6_s_c_4))) (combine6_splitT2 (t6_6_s_c_5) (combine6_splitT4 (t6_6_s_c_6) (t6_6_s_c_7)))))
+private def t6_7_s_t_0 : Polar6DTree := .leaf2Pure 0 4
+private theorem t6_7_s_c_0 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,855899,897186,98304,131072⟩ t6_7_s_t_0 = true := by decide +kernel
+private def t6_7_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6
+private theorem t6_7_s_c_1 : checkPolar6DTree ⟨0,922746,938474,212992,221184⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,897186,938474,98304,131072⟩ t6_7_s_t_1 = true := by decide +kernel
+private def t6_7_s_t_2 : Polar6DTree := .leaf3Combo ⟨-29,36⟩ ⟨0,35⟩ ⟨64,13⟩ ⟨0,0⟩ 6
+private theorem t6_7_s_c_2 : checkPolar6DTree ⟨0,922746,938474,221184,229376⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,897186,938474,98304,131072⟩ t6_7_s_t_2 = true := by decide +kernel
+private def t6_7 : Polar6DTree := .splitR4 (t6_7_s_t_0) (.splitT2 (t6_7_s_t_1) (t6_7_s_t_2))
+private theorem c6_7 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_7 = true := combine6_splitR4 (t6_7_s_c_0) (combine6_splitT2 (t6_7_s_c_1) (t6_7_s_c_2))
 private def t6_8 : Polar6DTree := .leaf2Pure 0 6
 private theorem c6_8 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_8 = true := by decide +kernel
-private def t6_9 : Polar6DTree := .splitT3 (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-39⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-37⟩ 6)) (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨0,-37⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 7))) (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 7) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨0,-37⟩ 6)) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-36⟩ 7)))
-private theorem c6_9 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_9 = true := by decide +kernel
-private def t6_10 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitT3 (.splitT4 (.splitR3 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨0,0⟩ ⟨64,0⟩ ⟨0,-47⟩ ⟨0,0⟩ 6)) (.splitR3 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨0,0⟩ ⟨32,-1⟩ ⟨0,-23⟩ ⟨0,0⟩ 7))) (.splitT4 (.leaf3Combo ⟨4,3⟩ ⟨16,-2⟩ ⟨-1,-14⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨13,13⟩ ⟨64,-10⟩ ⟨0,-48⟩ ⟨0,0⟩ 6)))
-private theorem c6_10 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_10 = true := by decide +kernel
-private def t6_11 : Polar6DTree := .splitR3 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-19⟩ 6) (.leaf3Combo ⟨15,11⟩ ⟨64,-15⟩ ⟨0,0⟩ ⟨-4,-27⟩ 7)) (.splitT3 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-39⟩ ⟨0,0⟩ 6)) (.splitT4 (.splitR4 (.leaf2Pure 1 3) (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,-1⟩ ⟨0,0⟩ 7)) (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 6))))
-private theorem c6_11 : checkPolar6DTree ⟨0,954203,985661,196608,229376⟩ ⟨1,901775,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_11 = true := by decide +kernel
-private def t6_12 : Polar6DTree := .splitR4 (.leaf2Pure 0 3) (.splitT4 (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5) (.splitT3 (.leaf3Combo ⟨-29,42⟩ ⟨2,27⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨-32,49⟩ ⟨0,26⟩ ⟨64,0⟩ ⟨3,0⟩ 6)))) (.leaf3Combo ⟨-32,43⟩ ⟨0,6⟩ ⟨0,0⟩ ⟨64,8⟩ 7))
-private theorem c6_12 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_12 = true := by decide +kernel
-private def t6_13 : Polar6DTree := .splitR2 (.leaf3Combo ⟨64,0⟩ ⟨0,0⟩ ⟨-17,-30⟩ ⟨0,0⟩ 6) (.splitR4 (.leaf2Pure 0 3) (.splitT4 (.splitT2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6) (.splitT3 (.leaf3Combo ⟨-18,47⟩ ⟨5,26⟩ ⟨0,0⟩ ⟨64,-13⟩ 4) (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5))) (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 7)))
-private theorem c6_13 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_13 = true := by decide +kernel
+private def t6_9_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-39⟩ 5
+private theorem t6_9_s_c_0 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_9_s_t_0 = true := by decide +kernel
+private def t6_9_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-37⟩ 6
+private theorem t6_9_s_c_1 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_9_s_t_1 = true := by decide +kernel
+private def t6_9_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨0,-37⟩ 5
+private theorem t6_9_s_c_2 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_9_s_t_2 = true := by decide +kernel
+private def t6_9_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 7
+private theorem t6_9_s_c_3 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_9_s_t_3 = true := by decide +kernel
+private def t6_9_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 7
+private theorem t6_9_s_c_4 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_9_s_t_4 = true := by decide +kernel
+private def t6_9_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨0,-37⟩ 6
+private theorem t6_9_s_c_5 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_9_s_t_5 = true := by decide +kernel
+private def t6_9_s_t_6 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5
+private theorem t6_9_s_c_6 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_9_s_t_6 = true := by decide +kernel
+private def t6_9_s_t_7 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-36⟩ 7
+private theorem t6_9_s_c_7 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_9_s_t_7 = true := by decide +kernel
+private def t6_9 : Polar6DTree := .splitT3 (.splitT4 (.splitR2 (t6_9_s_t_0) (t6_9_s_t_1)) (.splitR2 (t6_9_s_t_2) (t6_9_s_t_3))) (.splitT4 (.splitR2 (t6_9_s_t_4) (t6_9_s_t_5)) (.splitR2 (t6_9_s_t_6) (t6_9_s_t_7)))
+private theorem c6_9 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_9 = true := combine6_splitT3 (combine6_splitT4 (combine6_splitR2 (t6_9_s_c_0) (t6_9_s_c_1)) (combine6_splitR2 (t6_9_s_c_2) (t6_9_s_c_3))) (combine6_splitT4 (combine6_splitR2 (t6_9_s_c_4) (t6_9_s_c_5)) (combine6_splitR2 (t6_9_s_c_6) (t6_9_s_c_7)))
+private def t6_10_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_10_s_c_0 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_10_s_t_0 = true := by decide +kernel
+private def t6_10_s_t_1 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4
+private theorem t6_10_s_c_1 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_10_s_t_1 = true := by decide +kernel
+private def t6_10_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,0⟩ ⟨0,-47⟩ ⟨0,0⟩ 6
+private theorem t6_10_s_c_2 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_10_s_t_2 = true := by decide +kernel
+private def t6_10_s_t_3 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4
+private theorem t6_10_s_c_3 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_10_s_t_3 = true := by decide +kernel
+private def t6_10_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,-1⟩ ⟨0,-23⟩ ⟨0,0⟩ 7
+private theorem t6_10_s_c_4 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_10_s_t_4 = true := by decide +kernel
+private def t6_10_s_t_5 : Polar6DTree := .leaf3Combo ⟨4,3⟩ ⟨16,-2⟩ ⟨-1,-14⟩ ⟨0,0⟩ 6
+private theorem t6_10_s_c_5 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_10_s_t_5 = true := by decide +kernel
+private def t6_10_s_t_6 : Polar6DTree := .leaf3Combo ⟨13,13⟩ ⟨64,-10⟩ ⟨0,-48⟩ ⟨0,0⟩ 6
+private theorem t6_10_s_c_6 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_10_s_t_6 = true := by decide +kernel
+private def t6_10 : Polar6DTree := .splitR4 (t6_10_s_t_0) (.splitT3 (.splitT4 (.splitR3 (t6_10_s_t_1) (t6_10_s_t_2)) (.splitR3 (t6_10_s_t_3) (t6_10_s_t_4))) (.splitT4 (t6_10_s_t_5) (t6_10_s_t_6)))
+private theorem c6_10 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_10 = true := combine6_splitR4 (t6_10_s_c_0) (combine6_splitT3 (combine6_splitT4 (combine6_splitR3 (t6_10_s_c_1) (t6_10_s_c_2)) (combine6_splitR3 (t6_10_s_c_3) (t6_10_s_c_4))) (combine6_splitT4 (t6_10_s_c_5) (t6_10_s_c_6)))
+private def t6_11_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,0⟩ ⟨0,-19⟩ 6
+private theorem t6_11_s_c_0 : checkPolar6DTree ⟨0,954203,985661,196608,212992⟩ ⟨1,901775,943718,65536,98304⟩ ⟨1,855899,943718,65536,131072⟩ t6_11_s_t_0 = true := by decide +kernel
+private def t6_11_s_t_1 : Polar6DTree := .leaf3Combo ⟨15,11⟩ ⟨64,-15⟩ ⟨0,0⟩ ⟨-4,-27⟩ 7
+private theorem t6_11_s_c_1 : checkPolar6DTree ⟨0,954203,985661,212992,229376⟩ ⟨1,901775,943718,65536,98304⟩ ⟨1,855899,943718,65536,131072⟩ t6_11_s_t_1 = true := by decide +kernel
+private def t6_11_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 6
+private theorem t6_11_s_c_2 : checkPolar6DTree ⟨0,954203,985661,196608,212992⟩ ⟨1,943718,985661,65536,81920⟩ ⟨1,855899,952237,65536,131072⟩ t6_11_s_t_2 = true := by decide +kernel
+private def t6_11_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-39⟩ ⟨0,0⟩ 6
+private theorem t6_11_s_c_3 : checkPolar6DTree ⟨0,954203,985661,212992,229376⟩ ⟨1,943718,985661,65536,81920⟩ ⟨1,855899,952237,65536,131072⟩ t6_11_s_t_3 = true := by decide +kernel
+private def t6_11_s_t_4 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_11_s_c_4 : checkPolar6DTree ⟨0,954203,985661,196608,229376⟩ ⟨1,943718,985661,81920,98304⟩ ⟨1,855899,904068,65536,98304⟩ t6_11_s_t_4 = true := by decide +kernel
+private def t6_11_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,-1⟩ ⟨0,0⟩ 7
+private theorem t6_11_s_c_5 : checkPolar6DTree ⟨0,954203,985661,196608,229376⟩ ⟨1,943718,985661,81920,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_11_s_t_5 = true := by decide +kernel
+private def t6_11_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 5
+private theorem t6_11_s_c_6 : checkPolar6DTree ⟨0,954203,985661,196608,212992⟩ ⟨1,943718,985661,81920,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_11_s_t_6 = true := by decide +kernel
+private def t6_11_s_t_7 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 6
+private theorem t6_11_s_c_7 : checkPolar6DTree ⟨0,954203,985661,212992,229376⟩ ⟨1,943718,985661,81920,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_11_s_t_7 = true := by decide +kernel
+private def t6_11 : Polar6DTree := .splitR3 (.splitT2 (t6_11_s_t_0) (t6_11_s_t_1)) (.splitT3 (.splitT2 (t6_11_s_t_2) (t6_11_s_t_3)) (.splitT4 (.splitR4 (t6_11_s_t_4) (t6_11_s_t_5)) (.splitT2 (t6_11_s_t_6) (t6_11_s_t_7))))
+private theorem c6_11 : checkPolar6DTree ⟨0,954203,985661,196608,229376⟩ ⟨1,901775,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_11 = true := combine6_splitR3 (combine6_splitT2 (t6_11_s_c_0) (t6_11_s_c_1)) (combine6_splitT3 (combine6_splitT2 (t6_11_s_c_2) (t6_11_s_c_3)) (combine6_splitT4 (combine6_splitR4 (t6_11_s_c_4) (t6_11_s_c_5)) (combine6_splitT2 (t6_11_s_c_6) (t6_11_s_c_7))))
+private def t6_12_s_t_0 : Polar6DTree := .leaf2Pure 0 3
+private theorem t6_12_s_c_0 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_12_s_t_0 = true := by decide +kernel
+private def t6_12_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_12_s_c_1 : checkPolar6DTree ⟨0,922746,938474,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_12_s_t_1 = true := by decide +kernel
+private def t6_12_s_t_2 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5
+private theorem t6_12_s_c_2 : checkPolar6DTree ⟨0,938474,954203,196608,204800⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_12_s_t_2 = true := by decide +kernel
+private def t6_12_s_t_3 : Polar6DTree := .leaf3Combo ⟨-29,42⟩ ⟨2,27⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_12_s_c_3 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_12_s_t_3 = true := by decide +kernel
+private def t6_12_s_t_4 : Polar6DTree := .leaf3Combo ⟨-32,49⟩ ⟨0,26⟩ ⟨64,0⟩ ⟨3,0⟩ 6
+private theorem t6_12_s_c_4 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_12_s_t_4 = true := by decide +kernel
+private def t6_12_s_t_5 : Polar6DTree := .leaf3Combo ⟨-32,43⟩ ⟨0,6⟩ ⟨0,0⟩ ⟨64,8⟩ 7
+private theorem t6_12_s_c_5 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_12_s_t_5 = true := by decide +kernel
+private def t6_12 : Polar6DTree := .splitR4 (t6_12_s_t_0) (.splitT4 (.splitR2 (t6_12_s_t_1) (.splitT2 (t6_12_s_t_2) (.splitT3 (t6_12_s_t_3) (t6_12_s_t_4)))) (t6_12_s_t_5))
+private theorem c6_12 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_12 = true := combine6_splitR4 (t6_12_s_c_0) (combine6_splitT4 (combine6_splitR2 (t6_12_s_c_1) (combine6_splitT2 (t6_12_s_c_2) (combine6_splitT3 (t6_12_s_c_3) (t6_12_s_c_4)))) (t6_12_s_c_5))
+private def t6_13_s_t_0 : Polar6DTree := .leaf3Combo ⟨64,0⟩ ⟨0,0⟩ ⟨-17,-30⟩ ⟨0,0⟩ 6
+private theorem t6_13_s_c_0 : checkPolar6DTree ⟨0,922746,938474,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_13_s_t_0 = true := by decide +kernel
+private def t6_13_s_t_1 : Polar6DTree := .leaf2Pure 0 3
+private theorem t6_13_s_c_1 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,98304,131072⟩ t6_13_s_t_1 = true := by decide +kernel
+private def t6_13_s_t_2 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6
+private theorem t6_13_s_c_2 : checkPolar6DTree ⟨0,938474,954203,196608,204800⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_13_s_t_2 = true := by decide +kernel
+private def t6_13_s_t_3 : Polar6DTree := .leaf3Combo ⟨-18,47⟩ ⟨5,26⟩ ⟨0,0⟩ ⟨64,-13⟩ 4
+private theorem t6_13_s_c_3 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,98304,114688⟩ t6_13_s_t_3 = true := by decide +kernel
+private def t6_13_s_t_4 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_13_s_c_4 : checkPolar6DTree ⟨0,938474,954203,204800,212992⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_13_s_t_4 = true := by decide +kernel
+private def t6_13_s_t_5 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 7
+private theorem t6_13_s_c_5 : checkPolar6DTree ⟨0,938474,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,114688,131072⟩ t6_13_s_t_5 = true := by decide +kernel
+private def t6_13 : Polar6DTree := .splitR2 (t6_13_s_t_0) (.splitR4 (t6_13_s_t_1) (.splitT4 (.splitT2 (t6_13_s_t_2) (.splitT3 (t6_13_s_t_3) (t6_13_s_t_4))) (t6_13_s_t_5)))
+private theorem c6_13 : checkPolar6DTree ⟨0,922746,954203,196608,212992⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_13 = true := combine6_splitR2 (t6_13_s_c_0) (combine6_splitR4 (t6_13_s_c_1) (combine6_splitT4 (combine6_splitT2 (t6_13_s_c_2) (combine6_splitT3 (t6_13_s_c_3) (t6_13_s_c_4))) (t6_13_s_c_5)))
 private def t6_14 : Polar6DTree := .leaf2Pure 1 5
 private theorem c6_14 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_14 = true := by decide +kernel
-private def t6_15 : Polar6DTree := .splitR3 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT4 (.leaf3Combo ⟨-25,36⟩ ⟨0,11⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨-24,36⟩ ⟨0,11⟩ ⟨64,0⟩ ⟨0,0⟩ 4)))
-private theorem c6_15 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,98304⟩ t6_15 = true := by decide +kernel
-private def t6_16 : Polar6DTree := .splitR2 (.leaf3Combo ⟨-27,44⟩ ⟨3,24⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT2 (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-37⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 6)) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨16,0⟩ ⟨0,-9⟩ ⟨0,0⟩ 8))) (.splitT4 (.splitR4 (.leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨-1,-46⟩ 7)) (.leaf3Combo ⟨4,3⟩ ⟨16,-2⟩ ⟨0,0⟩ ⟨-1,-14⟩ 5)))
-private theorem c6_16 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_16 = true := by decide +kernel
-private def t6_17 : Polar6DTree := .splitR4 (.leaf2Pure 1 5) (.splitR3 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 3) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.splitT4 (.leaf3Combo ⟨-25,30⟩ ⟨2,25⟩ ⟨64,2⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨-32,30⟩ ⟨0,19⟩ ⟨64,15⟩ ⟨0,0⟩ 4))))
-private theorem c6_17 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,855899,952237,98304,131072⟩ t6_17 = true := by decide +kernel
-private def t6_18 : Polar6DTree := .splitR4 (.leaf2Pure 1 4) (.splitR2 (.leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT2 (.splitT4 (.leaf3Combo ⟨17,17⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨0,-60⟩ 5) (.leaf3Combo ⟨-43,47⟩ ⟨4,60⟩ ⟨21,0⟩ ⟨64,0⟩ 4)) (.splitT4 (.leaf3Combo ⟨9,9⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-32⟩ 6) (.leaf3Combo ⟨17,17⟩ ⟨64,0⟩ ⟨0,-60⟩ ⟨0,0⟩ 5))))
-private theorem c6_18 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_18 = true := by decide +kernel
-private def t6_19 : Polar6DTree := .splitR2 (.splitT4 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨16,1⟩ ⟨0,-6⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨128,1⟩ ⟨0,-47⟩ ⟨0,0⟩ 7)) (.leaf3Combo ⟨9,9⟩ ⟨64,0⟩ ⟨-1,-32⟩ ⟨0,0⟩ 6)) (.leaf2Pure 1 6)
-private theorem c6_19 : checkPolar6DTree ⟨0,954203,985661,196608,212992⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_19 = true := by decide +kernel
-private def t6_20 : Polar6DTree := .splitR2 (.splitT4 (.splitT2 (.splitR4 (.leaf2Pure 0 6) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨1,-33⟩ 6)) (.leaf3Combo ⟨0,0⟩ ⟨64,4⟩ ⟨0,-25⟩ ⟨0,0⟩ 6)) (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,-25⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,-25⟩ ⟨0,0⟩ 6))) (.leaf3Combo ⟨0,0⟩ ⟨64,4⟩ ⟨0,-23⟩ ⟨0,0⟩ 7)
-private theorem c6_20 : checkPolar6DTree ⟨0,954203,985661,212992,229376⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_20 = true := by decide +kernel
-private def t6_21 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitR3 (.leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨-19,36⟩ ⟨0,1⟩ ⟨64,0⟩ ⟨0,0⟩ 6))
-private theorem c6_21 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,65536,98304⟩ t6_21 = true := by decide +kernel
-private def t6_22 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitR3 (.leaf2Combo ⟨8,14⟩ ⟨64,-2⟩ ⟨0,-1⟩ 5) (.splitT2 (.splitT4 (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-51⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨-1,-52⟩ ⟨0,0⟩ 5)) (.splitT4 (.leaf3Combo ⟨0,0⟩ ⟨32,-1⟩ ⟨0,-28⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-53⟩ ⟨0,0⟩ 5))))
-private theorem c6_22 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,65536,98304⟩ t6_22 = true := by decide +kernel
-private def t6_23 : Polar6DTree := .splitR4 (.leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 3) (.splitR2 (.splitR3 (.leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨-21,34⟩ ⟨0,5⟩ ⟨64,2⟩ ⟨0,0⟩ 5)) (.splitT2 (.splitT4 (.leaf3Combo ⟨11,11⟩ ⟨64,-6⟩ ⟨0,-11⟩ ⟨0,-39⟩ 7) (.leaf3Combo ⟨11,11⟩ ⟨64,-10⟩ ⟨0,-49⟩ ⟨0,0⟩ 7)) (.splitT4 (.leaf3Combo ⟨11,11⟩ ⟨64,-13⟩ ⟨-3,-48⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨6,10⟩ ⟨64,0⟩ ⟨6,-45⟩ ⟨0,0⟩ 8))))
-private theorem c6_23 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_23 = true := by decide +kernel
-private def t6_24 : Polar6DTree := .splitR4 (.leaf2Pure 1 4) (.splitT2 (.splitR2 (.leaf3Combo ⟨-25,46⟩ ⟨3,13⟩ ⟨64,0⟩ ⟨11,0⟩ 7) (.leaf3Combo ⟨4,11⟩ ⟨64,-4⟩ ⟨4,-34⟩ ⟨0,0⟩ 6)) (.splitT3 (.splitR2 (.leaf3Combo ⟨-19,33⟩ ⟨2,8⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨4,11⟩ ⟨64,4⟩ ⟨4,-11⟩ ⟨4,-26⟩ 4)) (.splitR2 (.leaf3Combo ⟨-21,30⟩ ⟨2,19⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨0,3⟩ ⟨32,6⟩ ⟨0,0⟩ ⟨6,-15⟩ 4))))
-private theorem c6_24 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_24 = true := by decide +kernel
+private def t6_15_s_t_0 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_15_s_c_0 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,927989,98304,114688⟩ ⟨1,904068,952237,65536,98304⟩ t6_15_s_t_0 = true := by decide +kernel
+private def t6_15_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_15_s_c_1 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,65536,98304⟩ t6_15_s_t_1 = true := by decide +kernel
+private def t6_15_s_t_2 : Polar6DTree := .leaf3Combo ⟨-25,36⟩ ⟨0,11⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_15_s_c_2 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_15_s_t_2 = true := by decide +kernel
+private def t6_15_s_t_3 : Polar6DTree := .leaf3Combo ⟨-24,36⟩ ⟨0,11⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_15_s_c_3 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_15_s_t_3 = true := by decide +kernel
+private def t6_15 : Polar6DTree := .splitR3 (t6_15_s_t_0) (.splitR2 (t6_15_s_t_1) (.splitT4 (t6_15_s_t_2) (t6_15_s_t_3)))
+private theorem c6_15 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,98304⟩ t6_15 = true := combine6_splitR3 (t6_15_s_c_0) (combine6_splitR2 (t6_15_s_c_1) (combine6_splitT4 (t6_15_s_c_2) (t6_15_s_c_3)))
+private def t6_16_s_t_0 : Polar6DTree := .leaf3Combo ⟨-27,44⟩ ⟨3,24⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_16_s_c_0 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_16_s_t_0 = true := by decide +kernel
+private def t6_16_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-37⟩ ⟨0,0⟩ 5
+private theorem t6_16_s_c_1 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_16_s_t_1 = true := by decide +kernel
+private def t6_16_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 6
+private theorem t6_16_s_c_2 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_16_s_t_2 = true := by decide +kernel
+private def t6_16_s_t_3 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_16_s_c_3 : checkPolar6DTree ⟨0,938474,946338,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_16_s_t_3 = true := by decide +kernel
+private def t6_16_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨16,0⟩ ⟨0,-9⟩ ⟨0,0⟩ 8
+private theorem t6_16_s_c_4 : checkPolar6DTree ⟨0,946338,954203,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_16_s_t_4 = true := by decide +kernel
+private def t6_16_s_t_5 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_16_s_c_5 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,928152,65536,81920⟩ t6_16_s_t_5 = true := by decide +kernel
+private def t6_16_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨-1,-46⟩ 7
+private theorem t6_16_s_c_6 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,65536,81920⟩ t6_16_s_t_6 = true := by decide +kernel
+private def t6_16_s_t_7 : Polar6DTree := .leaf3Combo ⟨4,3⟩ ⟨16,-2⟩ ⟨0,0⟩ ⟨-1,-14⟩ 5
+private theorem t6_16_s_c_7 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_16_s_t_7 = true := by decide +kernel
+private def t6_16 : Polar6DTree := .splitR2 (t6_16_s_t_0) (.splitT2 (.splitT4 (.splitR2 (t6_16_s_t_1) (t6_16_s_t_2)) (.splitR2 (t6_16_s_t_3) (t6_16_s_t_4))) (.splitT4 (.splitR4 (t6_16_s_t_5) (t6_16_s_t_6)) (t6_16_s_t_7)))
+private theorem c6_16 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_16 = true := combine6_splitR2 (t6_16_s_c_0) (combine6_splitT2 (combine6_splitT4 (combine6_splitR2 (t6_16_s_c_1) (t6_16_s_c_2)) (combine6_splitR2 (t6_16_s_c_3) (t6_16_s_c_4))) (combine6_splitT4 (combine6_splitR4 (t6_16_s_c_5) (t6_16_s_c_6)) (t6_16_s_c_7)))
+private def t6_17_s_t_0 : Polar6DTree := .leaf2Pure 1 5
+private theorem t6_17_s_c_0 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,855899,904068,98304,131072⟩ t6_17_s_t_0 = true := by decide +kernel
+private def t6_17_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 3
+private theorem t6_17_s_c_1 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,927989,98304,114688⟩ ⟨1,904068,952237,98304,131072⟩ t6_17_s_t_1 = true := by decide +kernel
+private def t6_17_s_t_2 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_17_s_c_2 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,98304,131072⟩ t6_17_s_t_2 = true := by decide +kernel
+private def t6_17_s_t_3 : Polar6DTree := .leaf3Combo ⟨-25,30⟩ ⟨2,25⟩ ⟨64,2⟩ ⟨0,0⟩ 4
+private theorem t6_17_s_c_3 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,98304,114688⟩ t6_17_s_t_3 = true := by decide +kernel
+private def t6_17_s_t_4 : Polar6DTree := .leaf3Combo ⟨-32,30⟩ ⟨0,19⟩ ⟨64,15⟩ ⟨0,0⟩ 4
+private theorem t6_17_s_c_4 : checkPolar6DTree ⟨0,938474,954203,212992,229376⟩ ⟨1,927989,954203,98304,114688⟩ ⟨1,904068,952237,114688,131072⟩ t6_17_s_t_4 = true := by decide +kernel
+private def t6_17 : Polar6DTree := .splitR4 (t6_17_s_t_0) (.splitR3 (t6_17_s_t_1) (.splitR2 (t6_17_s_t_2) (.splitT4 (t6_17_s_t_3) (t6_17_s_t_4))))
+private theorem c6_17 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,855899,952237,98304,131072⟩ t6_17 = true := combine6_splitR4 (t6_17_s_c_0) (combine6_splitR3 (t6_17_s_c_1) (combine6_splitR2 (t6_17_s_c_2) (combine6_splitT4 (t6_17_s_c_3) (t6_17_s_c_4))))
+private def t6_18_s_t_0 : Polar6DTree := .leaf2Pure 1 4
+private theorem t6_18_s_c_0 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,855899,904068,98304,131072⟩ t6_18_s_t_0 = true := by decide +kernel
+private def t6_18_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,55⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_18_s_c_1 : checkPolar6DTree ⟨0,922746,938474,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,131072⟩ t6_18_s_t_1 = true := by decide +kernel
+private def t6_18_s_t_2 : Polar6DTree := .leaf3Combo ⟨17,17⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨0,-60⟩ 5
+private theorem t6_18_s_c_2 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_18_s_t_2 = true := by decide +kernel
+private def t6_18_s_t_3 : Polar6DTree := .leaf3Combo ⟨-43,47⟩ ⟨4,60⟩ ⟨21,0⟩ ⟨64,0⟩ 4
+private theorem t6_18_s_c_3 : checkPolar6DTree ⟨0,938474,954203,212992,221184⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,114688,131072⟩ t6_18_s_t_3 = true := by decide +kernel
+private def t6_18_s_t_4 : Polar6DTree := .leaf3Combo ⟨9,9⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-32⟩ 6
+private theorem t6_18_s_c_4 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_18_s_t_4 = true := by decide +kernel
+private def t6_18_s_t_5 : Polar6DTree := .leaf3Combo ⟨17,17⟩ ⟨64,0⟩ ⟨0,-60⟩ ⟨0,0⟩ 5
+private theorem t6_18_s_c_5 : checkPolar6DTree ⟨0,938474,954203,221184,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,114688,131072⟩ t6_18_s_t_5 = true := by decide +kernel
+private def t6_18 : Polar6DTree := .splitR4 (t6_18_s_t_0) (.splitR2 (t6_18_s_t_1) (.splitT2 (.splitT4 (t6_18_s_t_2) (t6_18_s_t_3)) (.splitT4 (t6_18_s_t_4) (t6_18_s_t_5))))
+private theorem c6_18 : checkPolar6DTree ⟨0,922746,954203,212992,229376⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_18 = true := combine6_splitR4 (t6_18_s_c_0) (combine6_splitR2 (t6_18_s_c_1) (combine6_splitT2 (combine6_splitT4 (t6_18_s_c_2) (t6_18_s_c_3)) (combine6_splitT4 (t6_18_s_c_4) (t6_18_s_c_5))))
+private def t6_19_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨16,1⟩ ⟨0,-6⟩ ⟨0,0⟩ 6
+private theorem t6_19_s_c_0 : checkPolar6DTree ⟨0,954203,969932,196608,204800⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_19_s_t_0 = true := by decide +kernel
+private def t6_19_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨128,1⟩ ⟨0,-47⟩ ⟨0,0⟩ 7
+private theorem t6_19_s_c_1 : checkPolar6DTree ⟨0,954203,969932,204800,212992⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_19_s_t_1 = true := by decide +kernel
+private def t6_19_s_t_2 : Polar6DTree := .leaf3Combo ⟨9,9⟩ ⟨64,0⟩ ⟨-1,-32⟩ ⟨0,0⟩ 6
+private theorem t6_19_s_c_2 : checkPolar6DTree ⟨0,954203,969932,196608,212992⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_19_s_t_2 = true := by decide +kernel
+private def t6_19_s_t_3 : Polar6DTree := .leaf2Pure 1 6
+private theorem t6_19_s_c_3 : checkPolar6DTree ⟨0,969932,985661,196608,212992⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_19_s_t_3 = true := by decide +kernel
+private def t6_19 : Polar6DTree := .splitR2 (.splitT4 (.splitT2 (t6_19_s_t_0) (t6_19_s_t_1)) (t6_19_s_t_2)) (t6_19_s_t_3)
+private theorem c6_19 : checkPolar6DTree ⟨0,954203,985661,196608,212992⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_19 = true := combine6_splitR2 (combine6_splitT4 (combine6_splitT2 (t6_19_s_c_0) (t6_19_s_c_1)) (t6_19_s_c_2)) (t6_19_s_c_3)
+private def t6_20_s_t_0 : Polar6DTree := .leaf2Pure 0 6
+private theorem t6_20_s_c_0 : checkPolar6DTree ⟨0,954203,969932,212992,221184⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_20_s_t_0 = true := by decide +kernel
+private def t6_20_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,0⟩ ⟨1,-33⟩ 6
+private theorem t6_20_s_c_1 : checkPolar6DTree ⟨0,954203,969932,212992,221184⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_20_s_t_1 = true := by decide +kernel
+private def t6_20_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,4⟩ ⟨0,-25⟩ ⟨0,0⟩ 6
+private theorem t6_20_s_c_2 : checkPolar6DTree ⟨0,954203,969932,221184,229376⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_20_s_t_2 = true := by decide +kernel
+private def t6_20_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨0,-25⟩ ⟨0,0⟩ 6
+private theorem t6_20_s_c_3 : checkPolar6DTree ⟨0,954203,969932,212992,221184⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_20_s_t_3 = true := by decide +kernel
+private def t6_20_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,-25⟩ ⟨0,0⟩ 6
+private theorem t6_20_s_c_4 : checkPolar6DTree ⟨0,954203,969932,221184,229376⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_20_s_t_4 = true := by decide +kernel
+private def t6_20_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,4⟩ ⟨0,-23⟩ ⟨0,0⟩ 7
+private theorem t6_20_s_c_5 : checkPolar6DTree ⟨0,969932,985661,212992,229376⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_20_s_t_5 = true := by decide +kernel
+private def t6_20 : Polar6DTree := .splitR2 (.splitT4 (.splitT2 (.splitR4 (t6_20_s_t_0) (t6_20_s_t_1)) (t6_20_s_t_2)) (.splitT2 (t6_20_s_t_3) (t6_20_s_t_4))) (t6_20_s_t_5)
+private theorem c6_20 : checkPolar6DTree ⟨0,954203,985661,212992,229376⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_20 = true := combine6_splitR2 (combine6_splitT4 (combine6_splitT2 (combine6_splitR4 (t6_20_s_c_0) (t6_20_s_c_1)) (t6_20_s_c_2)) (combine6_splitT2 (t6_20_s_c_3) (t6_20_s_c_4))) (t6_20_s_c_5)
+private def t6_21_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_21_s_c_0 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,938474,65536,81920⟩ ⟨1,855899,897186,65536,98304⟩ t6_21_s_t_0 = true := by decide +kernel
+private def t6_21_s_t_1 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_21_s_c_1 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,920124,65536,81920⟩ ⟨1,897186,938474,65536,98304⟩ t6_21_s_t_1 = true := by decide +kernel
+private def t6_21_s_t_2 : Polar6DTree := .leaf3Combo ⟨-19,36⟩ ⟨0,1⟩ ⟨64,0⟩ ⟨0,0⟩ 6
+private theorem t6_21_s_c_2 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,920124,938474,65536,81920⟩ ⟨1,897186,938474,65536,98304⟩ t6_21_s_t_2 = true := by decide +kernel
+private def t6_21 : Polar6DTree := .splitR4 (t6_21_s_t_0) (.splitR3 (t6_21_s_t_1) (t6_21_s_t_2))
+private theorem c6_21 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,65536,98304⟩ t6_21 = true := combine6_splitR4 (t6_21_s_c_0) (combine6_splitR3 (t6_21_s_c_1) (t6_21_s_c_2))
+private def t6_22_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_22_s_c_0 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,904068,65536,98304⟩ t6_22_s_t_0 = true := by decide +kernel
+private def t6_22_s_t_1 : Polar6DTree := .leaf2Combo ⟨8,14⟩ ⟨64,-2⟩ ⟨0,-1⟩ 5
+private theorem t6_22_s_c_1 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,904068,952237,65536,98304⟩ t6_22_s_t_1 = true := by decide +kernel
+private def t6_22_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-51⟩ ⟨0,0⟩ 5
+private theorem t6_22_s_c_2 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_22_s_t_2 = true := by decide +kernel
+private def t6_22_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-4⟩ ⟨-1,-52⟩ ⟨0,0⟩ 5
+private theorem t6_22_s_c_3 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_22_s_t_3 = true := by decide +kernel
+private def t6_22_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,-1⟩ ⟨0,-28⟩ ⟨0,0⟩ 7
+private theorem t6_22_s_c_4 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_22_s_t_4 = true := by decide +kernel
+private def t6_22_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-53⟩ ⟨0,0⟩ 5
+private theorem t6_22_s_c_5 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_22_s_t_5 = true := by decide +kernel
+private def t6_22 : Polar6DTree := .splitR4 (t6_22_s_t_0) (.splitR3 (t6_22_s_t_1) (.splitT2 (.splitT4 (t6_22_s_t_2) (t6_22_s_t_3)) (.splitT4 (t6_22_s_t_4) (t6_22_s_t_5))))
+private theorem c6_22 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,65536,98304⟩ t6_22 = true := combine6_splitR4 (t6_22_s_c_0) (combine6_splitR3 (t6_22_s_c_1) (combine6_splitT2 (combine6_splitT4 (t6_22_s_c_2) (t6_22_s_c_3)) (combine6_splitT4 (t6_22_s_c_4) (t6_22_s_c_5))))
+private def t6_23_s_t_0 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 3
+private theorem t6_23_s_c_0 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,904068,65536,98304⟩ t6_23_s_t_0 = true := by decide +kernel
+private def t6_23_s_t_1 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_23_s_c_1 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,920124,81920,98304⟩ ⟨1,904068,938474,65536,98304⟩ t6_23_s_t_1 = true := by decide +kernel
+private def t6_23_s_t_2 : Polar6DTree := .leaf3Combo ⟨-21,34⟩ ⟨0,5⟩ ⟨64,2⟩ ⟨0,0⟩ 5
+private theorem t6_23_s_c_2 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,920124,938474,81920,98304⟩ ⟨1,904068,938474,65536,98304⟩ t6_23_s_t_2 = true := by decide +kernel
+private def t6_23_s_t_3 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-6⟩ ⟨0,-11⟩ ⟨0,-39⟩ 7
+private theorem t6_23_s_c_3 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_23_s_t_3 = true := by decide +kernel
+private def t6_23_s_t_4 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-10⟩ ⟨0,-49⟩ ⟨0,0⟩ 7
+private theorem t6_23_s_c_4 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_23_s_t_4 = true := by decide +kernel
+private def t6_23_s_t_5 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-13⟩ ⟨-3,-48⟩ ⟨0,0⟩ 7
+private theorem t6_23_s_c_5 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_23_s_t_5 = true := by decide +kernel
+private def t6_23_s_t_6 : Polar6DTree := .leaf3Combo ⟨6,10⟩ ⟨64,0⟩ ⟨6,-45⟩ ⟨0,0⟩ 8
+private theorem t6_23_s_c_6 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_23_s_t_6 = true := by decide +kernel
+private def t6_23 : Polar6DTree := .splitR4 (t6_23_s_t_0) (.splitR2 (.splitR3 (t6_23_s_t_1) (t6_23_s_t_2)) (.splitT2 (.splitT4 (t6_23_s_t_3) (t6_23_s_t_4)) (.splitT4 (t6_23_s_t_5) (t6_23_s_t_6))))
+private theorem c6_23 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_23 = true := combine6_splitR4 (t6_23_s_c_0) (combine6_splitR2 (combine6_splitR3 (t6_23_s_c_1) (t6_23_s_c_2)) (combine6_splitT2 (combine6_splitT4 (t6_23_s_c_3) (t6_23_s_c_4)) (combine6_splitT4 (t6_23_s_c_5) (t6_23_s_c_6))))
+private def t6_24_s_t_0 : Polar6DTree := .leaf2Pure 1 4
+private theorem t6_24_s_c_0 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,855899,897186,65536,98304⟩ t6_24_s_t_0 = true := by decide +kernel
+private def t6_24_s_t_1 : Polar6DTree := .leaf3Combo ⟨-25,46⟩ ⟨3,13⟩ ⟨64,0⟩ ⟨11,0⟩ 7
+private theorem t6_24_s_c_1 : checkPolar6DTree ⟨0,922746,930610,245760,253952⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_1 = true := by decide +kernel
+private def t6_24_s_t_2 : Polar6DTree := .leaf3Combo ⟨4,11⟩ ⟨64,-4⟩ ⟨4,-34⟩ ⟨0,0⟩ 6
+private theorem t6_24_s_c_2 : checkPolar6DTree ⟨0,930610,938474,245760,253952⟩ ⟨1,901775,938474,65536,98304⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_2 = true := by decide +kernel
+private def t6_24_s_t_3 : Polar6DTree := .leaf3Combo ⟨-19,33⟩ ⟨2,8⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_24_s_c_3 : checkPolar6DTree ⟨0,922746,930610,253952,262144⟩ ⟨1,901775,938474,65536,81920⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_3 = true := by decide +kernel
+private def t6_24_s_t_4 : Polar6DTree := .leaf3Combo ⟨4,11⟩ ⟨64,4⟩ ⟨4,-11⟩ ⟨4,-26⟩ 4
+private theorem t6_24_s_c_4 : checkPolar6DTree ⟨0,930610,938474,253952,262144⟩ ⟨1,901775,938474,65536,81920⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_4 = true := by decide +kernel
+private def t6_24_s_t_5 : Polar6DTree := .leaf3Combo ⟨-21,30⟩ ⟨2,19⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_24_s_c_5 : checkPolar6DTree ⟨0,922746,930610,253952,262144⟩ ⟨1,901775,938474,81920,98304⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_5 = true := by decide +kernel
+private def t6_24_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,3⟩ ⟨32,6⟩ ⟨0,0⟩ ⟨6,-15⟩ 4
+private theorem t6_24_s_c_6 : checkPolar6DTree ⟨0,930610,938474,253952,262144⟩ ⟨1,901775,938474,81920,98304⟩ ⟨1,897186,938474,65536,98304⟩ t6_24_s_t_6 = true := by decide +kernel
+private def t6_24 : Polar6DTree := .splitR4 (t6_24_s_t_0) (.splitT2 (.splitR2 (t6_24_s_t_1) (t6_24_s_t_2)) (.splitT3 (.splitR2 (t6_24_s_t_3) (t6_24_s_t_4)) (.splitR2 (t6_24_s_t_5) (t6_24_s_t_6))))
+private theorem c6_24 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,952237,65536,98304⟩ t6_24 = true := combine6_splitR4 (t6_24_s_c_0) (combine6_splitT2 (combine6_splitR2 (t6_24_s_c_1) (t6_24_s_c_2)) (combine6_splitT3 (combine6_splitR2 (t6_24_s_c_3) (t6_24_s_c_4)) (combine6_splitR2 (t6_24_s_c_5) (t6_24_s_c_6))))
 private def t6_25 : Polar6DTree := .leaf2Pure 1 3
 private theorem c6_25 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,904068,65536,98304⟩ t6_25 = true := by decide +kernel
-private def t6_26 : Polar6DTree := .splitT3 (.splitT4 (.leaf3Combo ⟨5,9⟩ ⟨64,-5⟩ ⟨5,-42⟩ ⟨0,0⟩ 9) (.leaf3Combo ⟨5,10⟩ ⟨64,-5⟩ ⟨5,-41⟩ ⟨0,0⟩ 8)) (.splitT4 (.splitR4 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨5,-54⟩ 6)) (.leaf3Combo ⟨12,9⟩ ⟨64,-20⟩ ⟨-6,-52⟩ ⟨0,0⟩ 9))
-private theorem c6_26 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_26 = true := by decide +kernel
-private def t6_27 : Polar6DTree := .splitT3 (.splitT4 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,15⟩ ⟨0,0⟩ ⟨15,-49⟩ 7) (.leaf3Combo ⟨10,7⟩ ⟨64,-25⟩ ⟨-7,-49⟩ ⟨0,0⟩ 5)) (.splitR2 (.leaf3Combo ⟨5,8⟩ ⟨64,-16⟩ ⟨0,-39⟩ ⟨0,0⟩ 4) (.leaf3Combo ⟨11,8⟩ ⟨64,-19⟩ ⟨-1,-53⟩ ⟨0,0⟩ 6))) (.splitT4 (.splitR2 (.leaf3Combo ⟨5,9⟩ ⟨64,-12⟩ ⟨0,-5⟩ ⟨2,-33⟩ 4) (.leaf3Combo ⟨10,7⟩ ⟨64,-21⟩ ⟨-5,-52⟩ ⟨0,0⟩ 7)) (.leaf3Combo ⟨5,9⟩ ⟨64,-14⟩ ⟨1,-38⟩ ⟨0,0⟩ 9))
-private theorem c6_27 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_27 = true := by decide +kernel
+private def t6_26_s_t_0 : Polar6DTree := .leaf3Combo ⟨5,9⟩ ⟨64,-5⟩ ⟨5,-42⟩ ⟨0,0⟩ 9
+private theorem t6_26_s_c_0 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_26_s_t_0 = true := by decide +kernel
+private def t6_26_s_t_1 : Polar6DTree := .leaf3Combo ⟨5,10⟩ ⟨64,-5⟩ ⟨5,-41⟩ ⟨0,0⟩ 8
+private theorem t6_26_s_c_1 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_26_s_t_1 = true := by decide +kernel
+private def t6_26_s_t_2 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 6
+private theorem t6_26_s_c_2 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,928152,65536,81920⟩ t6_26_s_t_2 = true := by decide +kernel
+private def t6_26_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨5,-54⟩ 6
+private theorem t6_26_s_c_3 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,928152,952237,65536,81920⟩ t6_26_s_t_3 = true := by decide +kernel
+private def t6_26_s_t_4 : Polar6DTree := .leaf3Combo ⟨12,9⟩ ⟨64,-20⟩ ⟨-6,-52⟩ ⟨0,0⟩ 9
+private theorem t6_26_s_c_4 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_26_s_t_4 = true := by decide +kernel
+private def t6_26 : Polar6DTree := .splitT3 (.splitT4 (t6_26_s_t_0) (t6_26_s_t_1)) (.splitT4 (.splitR4 (t6_26_s_t_2) (t6_26_s_t_3)) (t6_26_s_t_4))
+private theorem c6_26 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_26 = true := combine6_splitT3 (combine6_splitT4 (t6_26_s_c_0) (t6_26_s_c_1)) (combine6_splitT4 (combine6_splitR4 (t6_26_s_c_2) (t6_26_s_c_3)) (t6_26_s_c_4))
+private def t6_27_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,15⟩ ⟨0,0⟩ ⟨15,-49⟩ 7
+private theorem t6_27_s_c_0 : checkPolar6DTree ⟨0,938474,946338,253952,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_27_s_t_0 = true := by decide +kernel
+private def t6_27_s_t_1 : Polar6DTree := .leaf3Combo ⟨10,7⟩ ⟨64,-25⟩ ⟨-7,-49⟩ ⟨0,0⟩ 5
+private theorem t6_27_s_c_1 : checkPolar6DTree ⟨0,946338,954203,253952,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,65536,81920⟩ t6_27_s_t_1 = true := by decide +kernel
+private def t6_27_s_t_2 : Polar6DTree := .leaf3Combo ⟨5,8⟩ ⟨64,-16⟩ ⟨0,-39⟩ ⟨0,0⟩ 4
+private theorem t6_27_s_c_2 : checkPolar6DTree ⟨0,938474,946338,253952,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_27_s_t_2 = true := by decide +kernel
+private def t6_27_s_t_3 : Polar6DTree := .leaf3Combo ⟨11,8⟩ ⟨64,-19⟩ ⟨-1,-53⟩ ⟨0,0⟩ 6
+private theorem t6_27_s_c_3 : checkPolar6DTree ⟨0,946338,954203,253952,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,81920,98304⟩ t6_27_s_t_3 = true := by decide +kernel
+private def t6_27_s_t_4 : Polar6DTree := .leaf3Combo ⟨5,9⟩ ⟨64,-12⟩ ⟨0,-5⟩ ⟨2,-33⟩ 4
+private theorem t6_27_s_c_4 : checkPolar6DTree ⟨0,938474,946338,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_27_s_t_4 = true := by decide +kernel
+private def t6_27_s_t_5 : Polar6DTree := .leaf3Combo ⟨10,7⟩ ⟨64,-21⟩ ⟨-5,-52⟩ ⟨0,0⟩ 7
+private theorem t6_27_s_c_5 : checkPolar6DTree ⟨0,946338,954203,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,65536,81920⟩ t6_27_s_t_5 = true := by decide +kernel
+private def t6_27_s_t_6 : Polar6DTree := .leaf3Combo ⟨5,9⟩ ⟨64,-14⟩ ⟨1,-38⟩ ⟨0,0⟩ 9
+private theorem t6_27_s_c_6 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,81920,98304⟩ t6_27_s_t_6 = true := by decide +kernel
+private def t6_27 : Polar6DTree := .splitT3 (.splitT4 (.splitR2 (t6_27_s_t_0) (t6_27_s_t_1)) (.splitR2 (t6_27_s_t_2) (t6_27_s_t_3))) (.splitT4 (.splitR2 (t6_27_s_t_4) (t6_27_s_t_5)) (t6_27_s_t_6))
+private theorem c6_27 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,904068,952237,65536,98304⟩ t6_27 = true := combine6_splitT3 (combine6_splitT4 (combine6_splitR2 (t6_27_s_c_0) (t6_27_s_c_1)) (combine6_splitR2 (t6_27_s_c_2) (t6_27_s_c_3))) (combine6_splitT4 (combine6_splitR2 (t6_27_s_c_4) (t6_27_s_c_5)) (t6_27_s_c_6))
 private def t6_28 : Polar6DTree := .leaf2Combo ⟨11,18⟩ ⟨64,0⟩ ⟨0,0⟩ 3
 private theorem c6_28 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,65536,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_28 = true := by decide +kernel
-private def t6_29 : Polar6DTree := .splitR2 (.splitT2 (.leaf3Combo ⟨-38,39⟩ ⟨0,35⟩ ⟨10,3⟩ ⟨64,10⟩ 5) (.leaf3Combo ⟨-42,53⟩ ⟨4,44⟩ ⟨32,0⟩ ⟨64,0⟩ 5)) (.splitT2 (.splitT4 (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-48⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨15,15⟩ ⟨64,-11⟩ ⟨2,-51⟩ ⟨0,0⟩ 7)) (.splitT4 (.leaf3Combo ⟨10,10⟩ ⟨64,-22⟩ ⟨-7,-44⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-48⟩ ⟨0,0⟩ 7)))
-private theorem c6_29 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,131072⟩ t6_29 = true := by decide +kernel
-private def t6_30 : Polar6DTree := .splitR3 (.leaf3Combo ⟨-32,36⟩ ⟨0,24⟩ ⟨0,0⟩ ⟨64,13⟩ 4) (.splitT3 (.leaf3Combo ⟨-16,25⟩ ⟨1,18⟩ ⟨64,0⟩ ⟨0,0⟩ 9) (.leaf3Combo ⟨-18,25⟩ ⟨0,15⟩ ⟨64,5⟩ ⟨0,0⟩ 8))
-private theorem c6_30 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_30 = true := by decide +kernel
-private def t6_31 : Polar6DTree := .splitR3 (.leaf3Combo ⟨1,6⟩ ⟨64,10⟩ ⟨12,-31⟩ ⟨0,-1⟩ 4) (.splitR2 (.splitR4 (.leaf2Pure 1 4) (.leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 6)) (.splitR4 (.leaf2Pure 1 3) (.leaf3Combo ⟨6,3⟩ ⟨64,-16⟩ ⟨-6,-61⟩ ⟨0,0⟩ 7)))
-private theorem c6_31 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,98304,131072⟩ t6_31 = true := by decide +kernel
-private def t6_32 : Polar6DTree := .splitR2 (.splitT2 (.leaf3Combo ⟨5,15⟩ ⟨64,5⟩ ⟨10,-34⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨7,11⟩ ⟨64,-5⟩ ⟨5,-37⟩ ⟨0,0⟩ 6)) (.splitT2 (.splitR4 (.leaf2Pure 1 3) (.splitT4 (.leaf3Combo ⟨9,7⟩ ⟨64,-24⟩ ⟨-7,-47⟩ ⟨0,0⟩ 8) (.leaf3Combo ⟨11,11⟩ ⟨64,-16⟩ ⟨-3,-48⟩ ⟨0,0⟩ 7))) (.splitR4 (.leaf2Pure 1 3) (.splitT4 (.leaf3Combo ⟨23,20⟩ ⟨128,-34⟩ ⟨-3,-102⟩ ⟨0,0⟩ 8) (.leaf3Combo ⟨5,9⟩ ⟨64,-14⟩ ⟨0,-37⟩ ⟨0,0⟩ 7))))
-private theorem c6_32 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_32 = true := by decide +kernel
+private def t6_29_s_t_0 : Polar6DTree := .leaf3Combo ⟨-38,39⟩ ⟨0,35⟩ ⟨10,3⟩ ⟨64,10⟩ 5
+private theorem t6_29_s_c_0 : checkPolar6DTree ⟨0,922746,938474,229376,237568⟩ ⟨1,901775,938474,65536,81920⟩ ⟨1,904068,938474,98304,131072⟩ t6_29_s_t_0 = true := by decide +kernel
+private def t6_29_s_t_1 : Polar6DTree := .leaf3Combo ⟨-42,53⟩ ⟨4,44⟩ ⟨32,0⟩ ⟨64,0⟩ 5
+private theorem t6_29_s_c_1 : checkPolar6DTree ⟨0,922746,938474,237568,245760⟩ ⟨1,901775,938474,65536,81920⟩ ⟨1,904068,938474,98304,131072⟩ t6_29_s_t_1 = true := by decide +kernel
+private def t6_29_s_t_2 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-48⟩ ⟨0,0⟩ 7
+private theorem t6_29_s_c_2 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_29_s_t_2 = true := by decide +kernel
+private def t6_29_s_t_3 : Polar6DTree := .leaf3Combo ⟨15,15⟩ ⟨64,-11⟩ ⟨2,-51⟩ ⟨0,0⟩ 7
+private theorem t6_29_s_c_3 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_29_s_t_3 = true := by decide +kernel
+private def t6_29_s_t_4 : Polar6DTree := .leaf3Combo ⟨10,10⟩ ⟨64,-22⟩ ⟨-7,-44⟩ ⟨0,0⟩ 7
+private theorem t6_29_s_c_4 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,114688⟩ t6_29_s_t_4 = true := by decide +kernel
+private def t6_29_s_t_5 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-48⟩ ⟨0,0⟩ 7
+private theorem t6_29_s_c_5 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,114688,131072⟩ t6_29_s_t_5 = true := by decide +kernel
+private def t6_29 : Polar6DTree := .splitR2 (.splitT2 (t6_29_s_t_0) (t6_29_s_t_1)) (.splitT2 (.splitT4 (t6_29_s_t_2) (t6_29_s_t_3)) (.splitT4 (t6_29_s_t_4) (t6_29_s_t_5)))
+private theorem c6_29 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,904068,952237,98304,131072⟩ t6_29 = true := combine6_splitR2 (combine6_splitT2 (t6_29_s_c_0) (t6_29_s_c_1)) (combine6_splitT2 (combine6_splitT4 (t6_29_s_c_2) (t6_29_s_c_3)) (combine6_splitT4 (t6_29_s_c_4) (t6_29_s_c_5)))
+private def t6_30_s_t_0 : Polar6DTree := .leaf3Combo ⟨-32,36⟩ ⟨0,24⟩ ⟨0,0⟩ ⟨64,13⟩ 4
+private theorem t6_30_s_c_0 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,927989,81920,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_30_s_t_0 = true := by decide +kernel
+private def t6_30_s_t_1 : Polar6DTree := .leaf3Combo ⟨-16,25⟩ ⟨1,18⟩ ⟨64,0⟩ ⟨0,0⟩ 9
+private theorem t6_30_s_c_1 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,927989,954203,81920,90112⟩ ⟨1,904068,952237,98304,131072⟩ t6_30_s_t_1 = true := by decide +kernel
+private def t6_30_s_t_2 : Polar6DTree := .leaf3Combo ⟨-18,25⟩ ⟨0,15⟩ ⟨64,5⟩ ⟨0,0⟩ 8
+private theorem t6_30_s_c_2 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,927989,954203,90112,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_30_s_t_2 = true := by decide +kernel
+private def t6_30 : Polar6DTree := .splitR3 (t6_30_s_t_0) (.splitT3 (t6_30_s_t_1) (t6_30_s_t_2))
+private theorem c6_30 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,131072⟩ t6_30 = true := combine6_splitR3 (t6_30_s_c_0) (combine6_splitT3 (t6_30_s_c_1) (t6_30_s_c_2))
+private def t6_31_s_t_0 : Polar6DTree := .leaf3Combo ⟨1,6⟩ ⟨64,10⟩ ⟨12,-31⟩ ⟨0,-1⟩ 4
+private theorem t6_31_s_c_0 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,927989,65536,81920⟩ ⟨1,855899,952237,98304,131072⟩ t6_31_s_t_0 = true := by decide +kernel
+private def t6_31_s_t_1 : Polar6DTree := .leaf2Pure 1 4
+private theorem t6_31_s_c_1 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,927989,938474,65536,81920⟩ ⟨1,855899,897186,98304,131072⟩ t6_31_s_t_1 = true := by decide +kernel
+private def t6_31_s_t_2 : Polar6DTree := .leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ 6
+private theorem t6_31_s_c_2 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,927989,938474,65536,81920⟩ ⟨1,897186,938474,98304,131072⟩ t6_31_s_t_2 = true := by decide +kernel
+private def t6_31_s_t_3 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_31_s_c_3 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,855899,904068,98304,131072⟩ t6_31_s_t_3 = true := by decide +kernel
+private def t6_31_s_t_4 : Polar6DTree := .leaf3Combo ⟨6,3⟩ ⟨64,-16⟩ ⟨-6,-61⟩ ⟨0,0⟩ 7
+private theorem t6_31_s_c_4 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,927989,954203,65536,81920⟩ ⟨1,904068,952237,98304,131072⟩ t6_31_s_t_4 = true := by decide +kernel
+private def t6_31 : Polar6DTree := .splitR3 (t6_31_s_t_0) (.splitR2 (.splitR4 (t6_31_s_t_1) (t6_31_s_t_2)) (.splitR4 (t6_31_s_t_3) (t6_31_s_t_4)))
+private theorem c6_31 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,65536,81920⟩ ⟨1,855899,952237,98304,131072⟩ t6_31 = true := combine6_splitR3 (t6_31_s_c_0) (combine6_splitR2 (combine6_splitR4 (t6_31_s_c_1) (t6_31_s_c_2)) (combine6_splitR4 (t6_31_s_c_3) (t6_31_s_c_4)))
+private def t6_32_s_t_0 : Polar6DTree := .leaf3Combo ⟨5,15⟩ ⟨64,5⟩ ⟨10,-34⟩ ⟨0,0⟩ 6
+private theorem t6_32_s_c_0 : checkPolar6DTree ⟨0,922746,938474,245760,253952⟩ ⟨1,901775,938474,81920,98304⟩ ⟨1,855899,938474,98304,131072⟩ t6_32_s_t_0 = true := by decide +kernel
+private def t6_32_s_t_1 : Polar6DTree := .leaf3Combo ⟨7,11⟩ ⟨64,-5⟩ ⟨5,-37⟩ ⟨0,0⟩ 6
+private theorem t6_32_s_c_1 : checkPolar6DTree ⟨0,922746,938474,253952,262144⟩ ⟨1,901775,938474,81920,98304⟩ ⟨1,855899,938474,98304,131072⟩ t6_32_s_t_1 = true := by decide +kernel
+private def t6_32_s_t_2 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_32_s_c_2 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_32_s_t_2 = true := by decide +kernel
+private def t6_32_s_t_3 : Polar6DTree := .leaf3Combo ⟨9,7⟩ ⟨64,-24⟩ ⟨-7,-47⟩ ⟨0,0⟩ 8
+private theorem t6_32_s_c_3 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_32_s_t_3 = true := by decide +kernel
+private def t6_32_s_t_4 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-16⟩ ⟨-3,-48⟩ ⟨0,0⟩ 7
+private theorem t6_32_s_c_4 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_32_s_t_4 = true := by decide +kernel
+private def t6_32_s_t_5 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_32_s_c_5 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,904068,98304,131072⟩ t6_32_s_t_5 = true := by decide +kernel
+private def t6_32_s_t_6 : Polar6DTree := .leaf3Combo ⟨23,20⟩ ⟨128,-34⟩ ⟨-3,-102⟩ ⟨0,0⟩ 8
+private theorem t6_32_s_c_6 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,98304,114688⟩ t6_32_s_t_6 = true := by decide +kernel
+private def t6_32_s_t_7 : Polar6DTree := .leaf3Combo ⟨5,9⟩ ⟨64,-14⟩ ⟨0,-37⟩ ⟨0,0⟩ 7
+private theorem t6_32_s_c_7 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,904068,952237,114688,131072⟩ t6_32_s_t_7 = true := by decide +kernel
+private def t6_32 : Polar6DTree := .splitR2 (.splitT2 (t6_32_s_t_0) (t6_32_s_t_1)) (.splitT2 (.splitR4 (t6_32_s_t_2) (.splitT4 (t6_32_s_t_3) (t6_32_s_t_4))) (.splitR4 (t6_32_s_t_5) (.splitT4 (t6_32_s_t_6) (t6_32_s_t_7))))
+private theorem c6_32 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,81920,98304⟩ ⟨1,855899,952237,98304,131072⟩ t6_32 = true := combine6_splitR2 (combine6_splitT2 (t6_32_s_c_0) (t6_32_s_c_1)) (combine6_splitT2 (combine6_splitR4 (t6_32_s_c_2) (combine6_splitT4 (t6_32_s_c_3) (t6_32_s_c_4))) (combine6_splitR4 (t6_32_s_c_5) (combine6_splitT4 (t6_32_s_c_6) (t6_32_s_c_7))))
 private def t6_33 : Polar6DTree := .leaf2Combo ⟨32,55⟩ ⟨64,0⟩ ⟨0,0⟩ 4
 private theorem c6_33 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_33 = true := by decide +kernel
-private def t6_34 : Polar6DTree := .splitT4 (.splitT2 (.leaf3Combo ⟨-18,43⟩ ⟨0,1⟩ ⟨0,0⟩ ⟨64,-10⟩ 6) (.leaf3Combo ⟨-28,34⟩ ⟨3,28⟩ ⟨64,3⟩ ⟨0,0⟩ 5)) (.splitT2 (.leaf3Combo ⟨-13,18⟩ ⟨0,9⟩ ⟨0,0⟩ ⟨32,3⟩ 4) (.leaf3Combo ⟨-32,43⟩ ⟨6,32⟩ ⟨13,0⟩ ⟨64,3⟩ 7))
-private theorem c6_34 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_34 = true := by decide +kernel
-private def t6_35 : Polar6DTree := .splitT2 (.splitT3 (.leaf3Combo ⟨13,13⟩ ⟨64,-13⟩ ⟨0,-13⟩ ⟨0,-34⟩ 7) (.leaf3Combo ⟨15,13⟩ ⟨64,-15⟩ ⟨0,0⟩ ⟨-2,-51⟩ 6)) (.splitT3 (.splitR2 (.leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨0,-45⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨0,-43⟩ 7)) (.leaf3Combo ⟨11,11⟩ ⟨64,-12⟩ ⟨0,0⟩ ⟨-1,-48⟩ 6))
-private theorem c6_35 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_35 = true := by decide +kernel
-private def t6_36 : Polar6DTree := .splitT3 (.splitT2 (.leaf3Combo ⟨15,15⟩ ⟨64,-8⟩ ⟨0,-15⟩ ⟨0,-38⟩ 6) (.splitR2 (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-11⟩ ⟨1,-37⟩ 4) (.leaf3Combo ⟨0,0⟩ ⟨32,2⟩ ⟨0,0⟩ ⟨0,-21⟩ 7))) (.leaf3Combo ⟨11,11⟩ ⟨64,-12⟩ ⟨-1,-11⟩ ⟨0,-37⟩ 6)
-private theorem c6_36 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_36 = true := by decide +kernel
-private def t6_37 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitR2 (.leaf3Combo ⟨9,16⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨9,-41⟩ 4) (.splitT4 (.splitT3 (.leaf3Combo ⟨10,10⟩ ⟨64,-13⟩ ⟨0,-10⟩ ⟨3,-36⟩ 4) (.leaf3Combo ⟨5,7⟩ ⟨64,9⟩ ⟨5,-14⟩ ⟨9,-24⟩ 4)) (.leaf3Combo ⟨10,10⟩ ⟨64,-10⟩ ⟨0,-45⟩ ⟨0,0⟩ 5)))
-private theorem c6_37 : checkPolar6DTree ⟨0,922746,938474,245760,253952⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,938474,65536,98304⟩ t6_37 = true := by decide +kernel
-private def t6_38 : Polar6DTree := .splitR4 (.leaf2Pure 1 4) (.splitR2 (.leaf3Combo ⟨-32,33⟩ ⟨0,21⟩ ⟨64,11⟩ ⟨0,0⟩ 6) (.splitT4 (.leaf3Combo ⟨10,10⟩ ⟨64,-10⟩ ⟨1,-44⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨9,9⟩ ⟨64,-14⟩ ⟨-2,-43⟩ ⟨0,0⟩ 4)))
-private theorem c6_38 : checkPolar6DTree ⟨0,922746,938474,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,938474,65536,98304⟩ t6_38 = true := by decide +kernel
-private def t6_39 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitT3 (.splitT4 (.splitR4 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-56⟩ 6)) (.leaf3Combo ⟨10,9⟩ ⟨64,-17⟩ ⟨-1,-10⟩ ⟨-1,-37⟩ 8)) (.splitT4 (.splitR2 (.leaf3Combo ⟨11,9⟩ ⟨64,-12⟩ ⟨-1,-11⟩ ⟨0,-37⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,0⟩ ⟨1,-43⟩ 8)) (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-11⟩ ⟨0,-37⟩ 7)))
-private theorem c6_39 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_39 = true := by decide +kernel
-private def t6_40 : Polar6DTree := .splitR4 (.leaf2Pure 1 3) (.splitT3 (.splitT4 (.splitR2 (.leaf3Combo ⟨11,8⟩ ⟨64,-21⟩ ⟨-1,-13⟩ ⟨-1,-35⟩ 5) (.leaf3Combo ⟨10,8⟩ ⟨64,-22⟩ ⟨-1,-10⟩ ⟨-3,-37⟩ 5)) (.leaf3Combo ⟨5,9⟩ ⟨64,-13⟩ ⟨0,-38⟩ ⟨0,0⟩ 9)) (.splitT4 (.splitR4 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-56⟩ 7)) (.leaf3Combo ⟨10,10⟩ ⟨64,-19⟩ ⟨-1,-10⟩ ⟨-1,-34⟩ 7)))
-private theorem c6_40 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_40 = true := by decide +kernel
-private def t6_41 : Polar6DTree := .splitR4 (.leaf2Combo ⟨32,55⟩ ⟨64,0⟩ ⟨0,0⟩ 4) (.splitT3 (.splitR2 (.leaf3Combo ⟨-25,30⟩ ⟨2,34⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.splitT2 (.splitT4 (.leaf3Combo ⟨15,11⟩ ⟨64,-19⟩ ⟨-11,-53⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨15,15⟩ ⟨64,-15⟩ ⟨-5,-51⟩ ⟨0,0⟩ 6)) (.splitT4 (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨-1,-50⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨-6,-50⟩ ⟨0,0⟩ 6)))) (.splitR2 (.leaf3Combo ⟨-25,33⟩ ⟨1,28⟩ ⟨64,0⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨14,14⟩ ⟨64,-14⟩ ⟨0,0⟩ ⟨-7,-50⟩ 7)))
-private theorem c6_41 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_41 = true := by decide +kernel
+private def t6_34_s_t_0 : Polar6DTree := .leaf3Combo ⟨-18,43⟩ ⟨0,1⟩ ⟨0,0⟩ ⟨64,-10⟩ 6
+private theorem t6_34_s_c_0 : checkPolar6DTree ⟨0,922746,938474,229376,237568⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,904068,938474,65536,81920⟩ t6_34_s_t_0 = true := by decide +kernel
+private def t6_34_s_t_1 : Polar6DTree := .leaf3Combo ⟨-28,34⟩ ⟨3,28⟩ ⟨64,3⟩ ⟨0,0⟩ 5
+private theorem t6_34_s_c_1 : checkPolar6DTree ⟨0,922746,938474,237568,245760⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,904068,938474,65536,81920⟩ t6_34_s_t_1 = true := by decide +kernel
+private def t6_34_s_t_2 : Polar6DTree := .leaf3Combo ⟨-13,18⟩ ⟨0,9⟩ ⟨0,0⟩ ⟨32,3⟩ 4
+private theorem t6_34_s_c_2 : checkPolar6DTree ⟨0,922746,938474,229376,237568⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,904068,938474,81920,98304⟩ t6_34_s_t_2 = true := by decide +kernel
+private def t6_34_s_t_3 : Polar6DTree := .leaf3Combo ⟨-32,43⟩ ⟨6,32⟩ ⟨13,0⟩ ⟨64,3⟩ 7
+private theorem t6_34_s_c_3 : checkPolar6DTree ⟨0,922746,938474,237568,245760⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,904068,938474,81920,98304⟩ t6_34_s_t_3 = true := by decide +kernel
+private def t6_34 : Polar6DTree := .splitT4 (.splitT2 (t6_34_s_t_0) (t6_34_s_t_1)) (.splitT2 (t6_34_s_t_2) (t6_34_s_t_3))
+private theorem c6_34 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_34 = true := combine6_splitT4 (combine6_splitT2 (t6_34_s_c_0) (t6_34_s_c_1)) (combine6_splitT2 (t6_34_s_c_2) (t6_34_s_c_3))
+private def t6_35_s_t_0 : Polar6DTree := .leaf3Combo ⟨13,13⟩ ⟨64,-13⟩ ⟨0,-13⟩ ⟨0,-34⟩ 7
+private theorem t6_35_s_c_0 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_35_s_t_0 = true := by decide +kernel
+private def t6_35_s_t_1 : Polar6DTree := .leaf3Combo ⟨15,13⟩ ⟨64,-15⟩ ⟨0,0⟩ ⟨-2,-51⟩ 6
+private theorem t6_35_s_c_1 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_35_s_t_1 = true := by decide +kernel
+private def t6_35_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨0,-45⟩ 5
+private theorem t6_35_s_c_2 : checkPolar6DTree ⟨0,938474,946338,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_35_s_t_2 = true := by decide +kernel
+private def t6_35_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-2⟩ ⟨0,0⟩ ⟨0,-43⟩ 7
+private theorem t6_35_s_c_3 : checkPolar6DTree ⟨0,946338,954203,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_35_s_t_3 = true := by decide +kernel
+private def t6_35_s_t_4 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-12⟩ ⟨0,0⟩ ⟨-1,-48⟩ 6
+private theorem t6_35_s_c_4 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_35_s_t_4 = true := by decide +kernel
+private def t6_35 : Polar6DTree := .splitT2 (.splitT3 (t6_35_s_t_0) (t6_35_s_t_1)) (.splitT3 (.splitR2 (t6_35_s_t_2) (t6_35_s_t_3)) (t6_35_s_t_4))
+private theorem c6_35 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_35 = true := combine6_splitT2 (combine6_splitT3 (t6_35_s_c_0) (t6_35_s_c_1)) (combine6_splitT3 (combine6_splitR2 (t6_35_s_c_2) (t6_35_s_c_3)) (t6_35_s_c_4))
+private def t6_36_s_t_0 : Polar6DTree := .leaf3Combo ⟨15,15⟩ ⟨64,-8⟩ ⟨0,-15⟩ ⟨0,-38⟩ 6
+private theorem t6_36_s_c_0 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_36_s_t_0 = true := by decide +kernel
+private def t6_36_s_t_1 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-11⟩ ⟨1,-37⟩ 4
+private theorem t6_36_s_c_1 : checkPolar6DTree ⟨0,938474,946338,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_36_s_t_1 = true := by decide +kernel
+private def t6_36_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,2⟩ ⟨0,0⟩ ⟨0,-21⟩ 7
+private theorem t6_36_s_c_2 : checkPolar6DTree ⟨0,946338,954203,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_36_s_t_2 = true := by decide +kernel
+private def t6_36_s_t_3 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-12⟩ ⟨-1,-11⟩ ⟨0,-37⟩ 6
+private theorem t6_36_s_c_3 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_36_s_t_3 = true := by decide +kernel
+private def t6_36 : Polar6DTree := .splitT3 (.splitT2 (t6_36_s_t_0) (.splitR2 (t6_36_s_t_1) (t6_36_s_t_2))) (t6_36_s_t_3)
+private theorem c6_36 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_36 = true := combine6_splitT3 (combine6_splitT2 (t6_36_s_c_0) (combine6_splitR2 (t6_36_s_c_1) (t6_36_s_c_2))) (t6_36_s_c_3)
+private def t6_37_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_37_s_c_0 : checkPolar6DTree ⟨0,922746,938474,245760,253952⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,897186,65536,98304⟩ t6_37_s_t_0 = true := by decide +kernel
+private def t6_37_s_t_1 : Polar6DTree := .leaf3Combo ⟨9,16⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨9,-41⟩ 4
+private theorem t6_37_s_c_1 : checkPolar6DTree ⟨0,922746,930610,245760,253952⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,897186,938474,65536,98304⟩ t6_37_s_t_1 = true := by decide +kernel
+private def t6_37_s_t_2 : Polar6DTree := .leaf3Combo ⟨10,10⟩ ⟨64,-13⟩ ⟨0,-10⟩ ⟨3,-36⟩ 4
+private theorem t6_37_s_c_2 : checkPolar6DTree ⟨0,930610,938474,245760,253952⟩ ⟨1,901775,938474,98304,114688⟩ ⟨1,897186,938474,65536,81920⟩ t6_37_s_t_2 = true := by decide +kernel
+private def t6_37_s_t_3 : Polar6DTree := .leaf3Combo ⟨5,7⟩ ⟨64,9⟩ ⟨5,-14⟩ ⟨9,-24⟩ 4
+private theorem t6_37_s_c_3 : checkPolar6DTree ⟨0,930610,938474,245760,253952⟩ ⟨1,901775,938474,114688,131072⟩ ⟨1,897186,938474,65536,81920⟩ t6_37_s_t_3 = true := by decide +kernel
+private def t6_37_s_t_4 : Polar6DTree := .leaf3Combo ⟨10,10⟩ ⟨64,-10⟩ ⟨0,-45⟩ ⟨0,0⟩ 5
+private theorem t6_37_s_c_4 : checkPolar6DTree ⟨0,930610,938474,245760,253952⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,897186,938474,81920,98304⟩ t6_37_s_t_4 = true := by decide +kernel
+private def t6_37 : Polar6DTree := .splitR4 (t6_37_s_t_0) (.splitR2 (t6_37_s_t_1) (.splitT4 (.splitT3 (t6_37_s_t_2) (t6_37_s_t_3)) (t6_37_s_t_4)))
+private theorem c6_37 : checkPolar6DTree ⟨0,922746,938474,245760,253952⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,938474,65536,98304⟩ t6_37 = true := combine6_splitR4 (t6_37_s_c_0) (combine6_splitR2 (t6_37_s_c_1) (combine6_splitT4 (combine6_splitT3 (t6_37_s_c_2) (t6_37_s_c_3)) (t6_37_s_c_4)))
+private def t6_38_s_t_0 : Polar6DTree := .leaf2Pure 1 4
+private theorem t6_38_s_c_0 : checkPolar6DTree ⟨0,922746,938474,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,897186,65536,98304⟩ t6_38_s_t_0 = true := by decide +kernel
+private def t6_38_s_t_1 : Polar6DTree := .leaf3Combo ⟨-32,33⟩ ⟨0,21⟩ ⟨64,11⟩ ⟨0,0⟩ 6
+private theorem t6_38_s_c_1 : checkPolar6DTree ⟨0,922746,930610,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,897186,938474,65536,98304⟩ t6_38_s_t_1 = true := by decide +kernel
+private def t6_38_s_t_2 : Polar6DTree := .leaf3Combo ⟨10,10⟩ ⟨64,-10⟩ ⟨1,-44⟩ ⟨0,0⟩ 5
+private theorem t6_38_s_c_2 : checkPolar6DTree ⟨0,930610,938474,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,897186,938474,65536,81920⟩ t6_38_s_t_2 = true := by decide +kernel
+private def t6_38_s_t_3 : Polar6DTree := .leaf3Combo ⟨9,9⟩ ⟨64,-14⟩ ⟨-2,-43⟩ ⟨0,0⟩ 4
+private theorem t6_38_s_c_3 : checkPolar6DTree ⟨0,930610,938474,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,897186,938474,81920,98304⟩ t6_38_s_t_3 = true := by decide +kernel
+private def t6_38 : Polar6DTree := .splitR4 (t6_38_s_t_0) (.splitR2 (t6_38_s_t_1) (.splitT4 (t6_38_s_t_2) (t6_38_s_t_3)))
+private theorem c6_38 : checkPolar6DTree ⟨0,922746,938474,253952,262144⟩ ⟨1,901775,938474,98304,131072⟩ ⟨1,855899,938474,65536,98304⟩ t6_38 = true := combine6_splitR4 (t6_38_s_c_0) (combine6_splitR2 (t6_38_s_c_1) (combine6_splitT4 (t6_38_s_c_2) (t6_38_s_c_3)))
+private def t6_39_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_39_s_c_0 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_39_s_t_0 = true := by decide +kernel
+private def t6_39_s_t_1 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 5
+private theorem t6_39_s_c_1 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,928152,65536,81920⟩ t6_39_s_t_1 = true := by decide +kernel
+private def t6_39_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-56⟩ 6
+private theorem t6_39_s_c_2 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,928152,952237,65536,81920⟩ t6_39_s_t_2 = true := by decide +kernel
+private def t6_39_s_t_3 : Polar6DTree := .leaf3Combo ⟨10,9⟩ ⟨64,-17⟩ ⟨-1,-10⟩ ⟨-1,-37⟩ 8
+private theorem t6_39_s_c_3 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_39_s_t_3 = true := by decide +kernel
+private def t6_39_s_t_4 : Polar6DTree := .leaf3Combo ⟨11,9⟩ ⟨64,-12⟩ ⟨-1,-11⟩ ⟨0,-37⟩ 5
+private theorem t6_39_s_c_4 : checkPolar6DTree ⟨0,938474,946338,245760,253952⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_39_s_t_4 = true := by decide +kernel
+private def t6_39_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,0⟩ ⟨1,-43⟩ 8
+private theorem t6_39_s_c_5 : checkPolar6DTree ⟨0,946338,954203,245760,253952⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,65536,81920⟩ t6_39_s_t_5 = true := by decide +kernel
+private def t6_39_s_t_6 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨0,-11⟩ ⟨0,-37⟩ 7
+private theorem t6_39_s_c_6 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_39_s_t_6 = true := by decide +kernel
+private def t6_39 : Polar6DTree := .splitR4 (t6_39_s_t_0) (.splitT3 (.splitT4 (.splitR4 (t6_39_s_t_1) (t6_39_s_t_2)) (t6_39_s_t_3)) (.splitT4 (.splitR2 (t6_39_s_t_4) (t6_39_s_t_5)) (t6_39_s_t_6)))
+private theorem c6_39 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_39 = true := combine6_splitR4 (t6_39_s_c_0) (combine6_splitT3 (combine6_splitT4 (combine6_splitR4 (t6_39_s_c_1) (t6_39_s_c_2)) (t6_39_s_c_3)) (combine6_splitT4 (combine6_splitR2 (t6_39_s_c_4) (t6_39_s_c_5)) (t6_39_s_c_6)))
+private def t6_40_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_40_s_c_0 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_40_s_t_0 = true := by decide +kernel
+private def t6_40_s_t_1 : Polar6DTree := .leaf3Combo ⟨11,8⟩ ⟨64,-21⟩ ⟨-1,-13⟩ ⟨-1,-35⟩ 5
+private theorem t6_40_s_c_1 : checkPolar6DTree ⟨0,938474,946338,253952,262144⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_40_s_t_1 = true := by decide +kernel
+private def t6_40_s_t_2 : Polar6DTree := .leaf3Combo ⟨10,8⟩ ⟨64,-22⟩ ⟨-1,-10⟩ ⟨-3,-37⟩ 5
+private theorem t6_40_s_c_2 : checkPolar6DTree ⟨0,946338,954203,253952,262144⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,65536,81920⟩ t6_40_s_t_2 = true := by decide +kernel
+private def t6_40_s_t_3 : Polar6DTree := .leaf3Combo ⟨5,9⟩ ⟨64,-13⟩ ⟨0,-38⟩ ⟨0,0⟩ 9
+private theorem t6_40_s_c_3 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,81920,98304⟩ t6_40_s_t_3 = true := by decide +kernel
+private def t6_40_s_t_4 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 5
+private theorem t6_40_s_c_4 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,928152,65536,81920⟩ t6_40_s_t_4 = true := by decide +kernel
+private def t6_40_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,0⟩ ⟨0,-56⟩ 7
+private theorem t6_40_s_c_5 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,65536,81920⟩ t6_40_s_t_5 = true := by decide +kernel
+private def t6_40_s_t_6 : Polar6DTree := .leaf3Combo ⟨10,10⟩ ⟨64,-19⟩ ⟨-1,-10⟩ ⟨-1,-34⟩ 7
+private theorem t6_40_s_c_6 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,81920,98304⟩ t6_40_s_t_6 = true := by decide +kernel
+private def t6_40 : Polar6DTree := .splitR4 (t6_40_s_t_0) (.splitT3 (.splitT4 (.splitR2 (t6_40_s_t_1) (t6_40_s_t_2)) (t6_40_s_t_3)) (.splitT4 (.splitR4 (t6_40_s_t_4) (t6_40_s_t_5)) (t6_40_s_t_6)))
+private theorem c6_40 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_40 = true := combine6_splitR4 (t6_40_s_c_0) (combine6_splitT3 (combine6_splitT4 (combine6_splitR2 (t6_40_s_c_1) (t6_40_s_c_2)) (t6_40_s_c_3)) (combine6_splitT4 (combine6_splitR4 (t6_40_s_c_4) (t6_40_s_c_5)) (t6_40_s_c_6)))
+private def t6_41_s_t_0 : Polar6DTree := .leaf2Combo ⟨32,55⟩ ⟨64,0⟩ ⟨0,0⟩ 4
+private theorem t6_41_s_c_0 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,98304,131072⟩ t6_41_s_t_0 = true := by decide +kernel
+private def t6_41_s_t_1 : Polar6DTree := .leaf3Combo ⟨-25,30⟩ ⟨2,34⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_41_s_c_1 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,98304,131072⟩ t6_41_s_t_1 = true := by decide +kernel
+private def t6_41_s_t_2 : Polar6DTree := .leaf3Combo ⟨15,11⟩ ⟨64,-19⟩ ⟨-11,-53⟩ ⟨0,0⟩ 6
+private theorem t6_41_s_c_2 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,98304,114688⟩ t6_41_s_t_2 = true := by decide +kernel
+private def t6_41_s_t_3 : Polar6DTree := .leaf3Combo ⟨15,15⟩ ⟨64,-15⟩ ⟨-5,-51⟩ ⟨0,0⟩ 6
+private theorem t6_41_s_c_3 : checkPolar6DTree ⟨0,938474,954203,229376,237568⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,114688,131072⟩ t6_41_s_t_3 = true := by decide +kernel
+private def t6_41_s_t_4 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨-1,-50⟩ ⟨0,0⟩ 7
+private theorem t6_41_s_c_4 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,98304,114688⟩ t6_41_s_t_4 = true := by decide +kernel
+private def t6_41_s_t_5 : Polar6DTree := .leaf3Combo ⟨11,11⟩ ⟨64,-11⟩ ⟨-6,-50⟩ ⟨0,0⟩ 6
+private theorem t6_41_s_c_5 : checkPolar6DTree ⟨0,938474,954203,237568,245760⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,904068,952237,114688,131072⟩ t6_41_s_t_5 = true := by decide +kernel
+private def t6_41_s_t_6 : Polar6DTree := .leaf3Combo ⟨-25,33⟩ ⟨1,28⟩ ⟨64,0⟩ ⟨0,0⟩ 5
+private theorem t6_41_s_c_6 : checkPolar6DTree ⟨0,922746,938474,229376,245760⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,131072⟩ t6_41_s_t_6 = true := by decide +kernel
+private def t6_41_s_t_7 : Polar6DTree := .leaf3Combo ⟨14,14⟩ ⟨64,-14⟩ ⟨0,0⟩ ⟨-7,-50⟩ 7
+private theorem t6_41_s_c_7 : checkPolar6DTree ⟨0,938474,954203,229376,245760⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,904068,952237,98304,131072⟩ t6_41_s_t_7 = true := by decide +kernel
+private def t6_41 : Polar6DTree := .splitR4 (t6_41_s_t_0) (.splitT3 (.splitR2 (t6_41_s_t_1) (.splitT2 (.splitT4 (t6_41_s_t_2) (t6_41_s_t_3)) (.splitT4 (t6_41_s_t_4) (t6_41_s_t_5)))) (.splitR2 (t6_41_s_t_6) (t6_41_s_t_7)))
+private theorem c6_41 : checkPolar6DTree ⟨0,922746,954203,229376,245760⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_41 = true := combine6_splitR4 (t6_41_s_c_0) (combine6_splitT3 (combine6_splitR2 (t6_41_s_c_1) (combine6_splitT2 (combine6_splitT4 (t6_41_s_c_2) (t6_41_s_c_3)) (combine6_splitT4 (t6_41_s_c_4) (t6_41_s_c_5)))) (combine6_splitR2 (t6_41_s_c_6) (t6_41_s_c_7)))
 private def t6_42 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4
 private theorem c6_42 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,855899,904068,98304,131072⟩ t6_42 = true := by decide +kernel
-private def t6_43 : Polar6DTree := .splitR4 (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6) (.splitR2 (.leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5) (.splitT3 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨128,8⟩ ⟨0,0⟩ ⟨-5,-109⟩ 7) (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨0,-57⟩ 7)) (.splitT4 (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5))))
-private theorem c6_43 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_43 = true := by decide +kernel
-private def t6_44 : Polar6DTree := .splitR4 (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6) (.splitR2 (.leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6) (.splitT3 (.leaf3Combo ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨-9,-58⟩ 8) (.splitT4 (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6))))
-private theorem c6_44 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,114688,131072⟩ t6_44 = true := by decide +kernel
-private def t6_45 : Polar6DTree := .splitR3 (.splitT3 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-31⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-32⟩ ⟨0,0⟩ 7)) (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,-31⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,-32⟩ ⟨0,0⟩ 6))) (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 7) (.leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-40⟩ ⟨0,0⟩ 7))
-private theorem c6_45 : checkPolar6DTree ⟨0,954203,985661,229376,262144⟩ ⟨1,901775,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_45 = true := by decide +kernel
-private def t6_46 : Polar6DTree := .splitT4 (.splitR2 (.splitR4 (.leaf2Pure 1 3) (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,2⟩ ⟨0,0⟩ ⟨0,-37⟩ 7))) (.leaf3Combo ⟨0,0⟩ ⟨64,7⟩ ⟨0,-25⟩ ⟨0,0⟩ 6)) (.splitR2 (.splitT2 (.leaf3Combo ⟨0,0⟩ ⟨64,9⟩ ⟨0,-27⟩ ⟨0,0⟩ 6) (.leaf3Combo ⟨0,0⟩ ⟨64,8⟩ ⟨0,-29⟩ ⟨0,0⟩ 6)) (.leaf3Combo ⟨0,0⟩ ⟨64,11⟩ ⟨1,-25⟩ ⟨0,0⟩ 5))
-private theorem c6_46 : checkPolar6DTree ⟨0,954203,985661,229376,245760⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_46 = true := by decide +kernel
-private def t6_47 : Polar6DTree := .splitT4 (.splitR2 (.splitR3 (.leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4) (.splitR4 (.leaf2Pure 1 3) (.leaf3Combo ⟨2,7⟩ ⟨64,5⟩ ⟨9,-35⟩ ⟨0,0⟩ 5))) (.leaf3Combo ⟨5,8⟩ ⟨64,-10⟩ ⟨0,-24⟩ ⟨0,0⟩ 6)) (.splitR3 (.leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-30⟩ ⟨0,0⟩ 5) (.leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨-1,-41⟩ ⟨0,0⟩ 5))
-private theorem c6_47 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_47 = true := by decide +kernel
-private def t6_48 : Polar6DTree := .splitT2 (.splitR2 (.leaf2Pure 1 5) (.leaf2Pure 1 3)) (.splitR2 (.splitT2 (.leaf2Pure 1 6) (.leaf3Combo ⟨0,0⟩ ⟨64,2⟩ ⟨0,-19⟩ ⟨0,0⟩ 6)) (.leaf2Pure 1 3))
-private theorem c6_48 : checkPolar6DTree ⟨0,985661,1048576,196608,262144⟩ ⟨1,901775,1048576,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48 = true := by decide +kernel
+private def t6_43_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6
+private theorem t6_43_s_c_0 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,928152,98304,114688⟩ t6_43_s_t_0 = true := by decide +kernel
+private def t6_43_s_t_1 : Polar6DTree := .leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 5
+private theorem t6_43_s_c_1 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,928152,952237,98304,114688⟩ t6_43_s_t_1 = true := by decide +kernel
+private def t6_43_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨128,8⟩ ⟨0,0⟩ ⟨-5,-109⟩ 7
+private theorem t6_43_s_c_2 : checkPolar6DTree ⟨0,938474,954203,245760,253952⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,928152,952237,98304,114688⟩ t6_43_s_t_2 = true := by decide +kernel
+private def t6_43_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,0⟩ ⟨0,-57⟩ 7
+private theorem t6_43_s_c_3 : checkPolar6DTree ⟨0,938474,954203,253952,262144⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,928152,952237,98304,114688⟩ t6_43_s_t_3 = true := by decide +kernel
+private def t6_43_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5
+private theorem t6_43_s_c_4 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,98304,106496⟩ t6_43_s_t_4 = true := by decide +kernel
+private def t6_43_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5
+private theorem t6_43_s_c_5 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,106496,114688⟩ t6_43_s_t_5 = true := by decide +kernel
+private def t6_43 : Polar6DTree := .splitR4 (t6_43_s_t_0) (.splitR2 (t6_43_s_t_1) (.splitT3 (.splitT2 (t6_43_s_t_2) (t6_43_s_t_3)) (.splitT4 (t6_43_s_t_4) (t6_43_s_t_5))))
+private theorem c6_43 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,98304,114688⟩ t6_43 = true := combine6_splitR4 (t6_43_s_c_0) (combine6_splitR2 (t6_43_s_c_1) (combine6_splitT3 (combine6_splitT2 (t6_43_s_c_2) (t6_43_s_c_3)) (combine6_splitT4 (t6_43_s_c_4) (t6_43_s_c_5))))
+private def t6_44_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6
+private theorem t6_44_s_c_0 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,928152,114688,131072⟩ t6_44_s_t_0 = true := by decide +kernel
+private def t6_44_s_t_1 : Polar6DTree := .leaf3Combo ⟨-17,30⟩ ⟨0,0⟩ ⟨0,0⟩ ⟨64,0⟩ 6
+private theorem t6_44_s_c_1 : checkPolar6DTree ⟨0,922746,938474,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,928152,952237,114688,131072⟩ t6_44_s_t_1 = true := by decide +kernel
+private def t6_44_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,0⟩ ⟨0,0⟩ ⟨-9,-58⟩ 8
+private theorem t6_44_s_c_2 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,98304,114688⟩ ⟨1,928152,952237,114688,131072⟩ t6_44_s_t_2 = true := by decide +kernel
+private def t6_44_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 5
+private theorem t6_44_s_c_3 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,114688,122880⟩ t6_44_s_t_3 = true := by decide +kernel
+private def t6_44_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨1,0⟩ ⟨0,0⟩ ⟨0,-1⟩ 6
+private theorem t6_44_s_c_4 : checkPolar6DTree ⟨0,938474,954203,245760,262144⟩ ⟨1,901775,954203,114688,131072⟩ ⟨1,928152,952237,122880,131072⟩ t6_44_s_t_4 = true := by decide +kernel
+private def t6_44 : Polar6DTree := .splitR4 (t6_44_s_t_0) (.splitR2 (t6_44_s_t_1) (.splitT3 (t6_44_s_t_2) (.splitT4 (t6_44_s_t_3) (t6_44_s_t_4))))
+private theorem c6_44 : checkPolar6DTree ⟨0,922746,954203,245760,262144⟩ ⟨1,901775,954203,98304,131072⟩ ⟨1,904068,952237,114688,131072⟩ t6_44 = true := combine6_splitR4 (t6_44_s_c_0) (combine6_splitR2 (t6_44_s_c_1) (combine6_splitT3 (t6_44_s_c_2) (combine6_splitT4 (t6_44_s_c_3) (t6_44_s_c_4))))
+private def t6_45_s_t_0 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-31⟩ ⟨0,0⟩ 6
+private theorem t6_45_s_c_0 : checkPolar6DTree ⟨0,954203,985661,229376,245760⟩ ⟨1,901775,943718,65536,81920⟩ ⟨1,855899,943718,65536,131072⟩ t6_45_s_t_0 = true := by decide +kernel
+private def t6_45_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-3⟩ ⟨0,-32⟩ ⟨0,0⟩ 7
+private theorem t6_45_s_c_1 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,901775,943718,65536,81920⟩ ⟨1,855899,943718,65536,131072⟩ t6_45_s_t_1 = true := by decide +kernel
+private def t6_45_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,-31⟩ ⟨0,0⟩ 6
+private theorem t6_45_s_c_2 : checkPolar6DTree ⟨0,954203,985661,229376,245760⟩ ⟨1,901775,943718,81920,98304⟩ ⟨1,855899,943718,65536,131072⟩ t6_45_s_t_2 = true := by decide +kernel
+private def t6_45_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨0,-32⟩ ⟨0,0⟩ 6
+private theorem t6_45_s_c_3 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,901775,943718,81920,98304⟩ ⟨1,855899,943718,65536,131072⟩ t6_45_s_t_3 = true := by decide +kernel
+private def t6_45_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,-17⟩ ⟨0,0⟩ 7
+private theorem t6_45_s_c_4 : checkPolar6DTree ⟨0,954203,985661,229376,245760⟩ ⟨1,943718,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_45_s_t_4 = true := by decide +kernel
+private def t6_45_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,-1⟩ ⟨0,-40⟩ ⟨0,0⟩ 7
+private theorem t6_45_s_c_5 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,943718,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_45_s_t_5 = true := by decide +kernel
+private def t6_45 : Polar6DTree := .splitR3 (.splitT3 (.splitT2 (t6_45_s_t_0) (t6_45_s_t_1)) (.splitT2 (t6_45_s_t_2) (t6_45_s_t_3))) (.splitT2 (t6_45_s_t_4) (t6_45_s_t_5))
+private theorem c6_45 : checkPolar6DTree ⟨0,954203,985661,229376,262144⟩ ⟨1,901775,985661,65536,98304⟩ ⟨1,855899,952237,65536,131072⟩ t6_45 = true := combine6_splitR3 (combine6_splitT3 (combine6_splitT2 (t6_45_s_c_0) (t6_45_s_c_1)) (combine6_splitT2 (t6_45_s_c_2) (t6_45_s_c_3))) (combine6_splitT2 (t6_45_s_c_4) (t6_45_s_c_5))
+private def t6_46_s_t_0 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_46_s_c_0 : checkPolar6DTree ⟨0,954203,969932,229376,245760⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_46_s_t_0 = true := by decide +kernel
+private def t6_46_s_t_1 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨32,0⟩ ⟨0,0⟩ ⟨0,-17⟩ 6
+private theorem t6_46_s_c_1 : checkPolar6DTree ⟨0,954203,969932,229376,237568⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_46_s_t_1 = true := by decide +kernel
+private def t6_46_s_t_2 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,2⟩ ⟨0,0⟩ ⟨0,-37⟩ 7
+private theorem t6_46_s_c_2 : checkPolar6DTree ⟨0,954203,969932,237568,245760⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_46_s_t_2 = true := by decide +kernel
+private def t6_46_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,7⟩ ⟨0,-25⟩ ⟨0,0⟩ 6
+private theorem t6_46_s_c_3 : checkPolar6DTree ⟨0,969932,985661,229376,245760⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_46_s_t_3 = true := by decide +kernel
+private def t6_46_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,9⟩ ⟨0,-27⟩ ⟨0,0⟩ 6
+private theorem t6_46_s_c_4 : checkPolar6DTree ⟨0,954203,969932,229376,237568⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_46_s_t_4 = true := by decide +kernel
+private def t6_46_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,8⟩ ⟨0,-29⟩ ⟨0,0⟩ 6
+private theorem t6_46_s_c_5 : checkPolar6DTree ⟨0,954203,969932,237568,245760⟩ ⟨1,901775,969932,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_46_s_t_5 = true := by decide +kernel
+private def t6_46_s_t_6 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,11⟩ ⟨1,-25⟩ ⟨0,0⟩ 5
+private theorem t6_46_s_c_6 : checkPolar6DTree ⟨0,969932,985661,229376,245760⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_46_s_t_6 = true := by decide +kernel
+private def t6_46 : Polar6DTree := .splitT4 (.splitR2 (.splitR4 (t6_46_s_t_0) (.splitT2 (t6_46_s_t_1) (t6_46_s_t_2))) (t6_46_s_t_3)) (.splitR2 (.splitT2 (t6_46_s_t_4) (t6_46_s_t_5)) (t6_46_s_t_6))
+private theorem c6_46 : checkPolar6DTree ⟨0,954203,985661,229376,245760⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_46 = true := combine6_splitT4 (combine6_splitR2 (combine6_splitR4 (t6_46_s_c_0) (combine6_splitT2 (t6_46_s_c_1) (t6_46_s_c_2))) (t6_46_s_c_3)) (combine6_splitR2 (combine6_splitT2 (t6_46_s_c_4) (t6_46_s_c_5)) (t6_46_s_c_6))
+private def t6_47_s_t_0 : Polar6DTree := .leaf2Combo ⟨1,2⟩ ⟨16,0⟩ ⟨0,0⟩ 4
+private theorem t6_47_s_c_0 : checkPolar6DTree ⟨0,954203,969932,245760,262144⟩ ⟨1,901775,935853,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_47_s_t_0 = true := by decide +kernel
+private def t6_47_s_t_1 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_47_s_c_1 : checkPolar6DTree ⟨0,954203,969932,245760,262144⟩ ⟨1,935853,969932,98304,131072⟩ ⟨1,855899,904068,65536,98304⟩ t6_47_s_t_1 = true := by decide +kernel
+private def t6_47_s_t_2 : Polar6DTree := .leaf3Combo ⟨2,7⟩ ⟨64,5⟩ ⟨9,-35⟩ ⟨0,0⟩ 5
+private theorem t6_47_s_c_2 : checkPolar6DTree ⟨0,954203,969932,245760,262144⟩ ⟨1,935853,969932,98304,131072⟩ ⟨1,904068,952237,65536,98304⟩ t6_47_s_t_2 = true := by decide +kernel
+private def t6_47_s_t_3 : Polar6DTree := .leaf3Combo ⟨5,8⟩ ⟨64,-10⟩ ⟨0,-24⟩ ⟨0,0⟩ 6
+private theorem t6_47_s_c_3 : checkPolar6DTree ⟨0,969932,985661,245760,262144⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,98304⟩ t6_47_s_t_3 = true := by decide +kernel
+private def t6_47_s_t_4 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,3⟩ ⟨0,-30⟩ ⟨0,0⟩ 5
+private theorem t6_47_s_c_4 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,901775,943718,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_47_s_t_4 = true := by decide +kernel
+private def t6_47_s_t_5 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,1⟩ ⟨-1,-41⟩ ⟨0,0⟩ 5
+private theorem t6_47_s_c_5 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,943718,985661,98304,131072⟩ ⟨1,855899,952237,98304,131072⟩ t6_47_s_t_5 = true := by decide +kernel
+private def t6_47 : Polar6DTree := .splitT4 (.splitR2 (.splitR3 (t6_47_s_t_0) (.splitR4 (t6_47_s_t_1) (t6_47_s_t_2))) (t6_47_s_t_3)) (.splitR3 (t6_47_s_t_4) (t6_47_s_t_5))
+private theorem c6_47 : checkPolar6DTree ⟨0,954203,985661,245760,262144⟩ ⟨1,901775,985661,98304,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_47 = true := combine6_splitT4 (combine6_splitR2 (combine6_splitR3 (t6_47_s_c_0) (combine6_splitR4 (t6_47_s_c_1) (t6_47_s_c_2))) (t6_47_s_c_3)) (combine6_splitR3 (t6_47_s_c_4) (t6_47_s_c_5))
+private def t6_48_s_t_0 : Polar6DTree := .leaf2Pure 1 5
+private theorem t6_48_s_c_0 : checkPolar6DTree ⟨0,985661,1017118,196608,229376⟩ ⟨1,901775,1048576,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48_s_t_0 = true := by decide +kernel
+private def t6_48_s_t_1 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_48_s_c_1 : checkPolar6DTree ⟨0,1017118,1048576,196608,229376⟩ ⟨1,901775,1048576,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48_s_t_1 = true := by decide +kernel
+private def t6_48_s_t_2 : Polar6DTree := .leaf2Pure 1 6
+private theorem t6_48_s_c_2 : checkPolar6DTree ⟨0,985661,1017118,229376,245760⟩ ⟨1,901775,1017118,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48_s_t_2 = true := by decide +kernel
+private def t6_48_s_t_3 : Polar6DTree := .leaf3Combo ⟨0,0⟩ ⟨64,2⟩ ⟨0,-19⟩ ⟨0,0⟩ 6
+private theorem t6_48_s_c_3 : checkPolar6DTree ⟨0,985661,1017118,245760,262144⟩ ⟨1,901775,1017118,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48_s_t_3 = true := by decide +kernel
+private def t6_48_s_t_4 : Polar6DTree := .leaf2Pure 1 3
+private theorem t6_48_s_c_4 : checkPolar6DTree ⟨0,1017118,1048576,229376,262144⟩ ⟨1,901775,1048576,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48_s_t_4 = true := by decide +kernel
+private def t6_48 : Polar6DTree := .splitT2 (.splitR2 (t6_48_s_t_0) (t6_48_s_t_1)) (.splitR2 (.splitT2 (t6_48_s_t_2) (t6_48_s_t_3)) (t6_48_s_t_4))
+private theorem c6_48 : checkPolar6DTree ⟨0,985661,1048576,196608,262144⟩ ⟨1,901775,1048576,65536,131072⟩ ⟨1,855899,952237,65536,131072⟩ t6_48 = true := combine6_splitT2 (combine6_splitR2 (t6_48_s_c_0) (t6_48_s_c_1)) (combine6_splitR2 (combine6_splitT2 (t6_48_s_c_2) (t6_48_s_c_3)) (t6_48_s_c_4))
 
 def s2_tree_0700 : Polar6DTree :=
   .splitR2 (.splitT2 (.splitT3 (.splitR2 (.splitT4 (.splitT2 (t6_0) (.splitT3 (.splitR4 (t6_1) (.splitR2 (t6_2) (t6_3))) (.splitR4 (t6_4) (t6_5)))) (.splitT2 (t6_6) (.splitR2 (t6_7) (.splitT2 (.splitR4 (t6_8) (t6_9)) (t6_10))))) (t6_11)) (.splitR2 (.splitT2 (.splitT4 (t6_12) (t6_13)) (.splitT4 (.splitR4 (t6_14) (.splitT3 (t6_15) (t6_16))) (.splitT3 (t6_17) (t6_18)))) (.splitT2 (t6_19) (t6_20)))) (.splitR2 (.splitT3 (.splitT4 (.splitT2 (.splitT3 (.splitR2 (t6_21) (t6_22)) (t6_23)) (.splitR2 (t6_24) (.splitR4 (t6_25) (.splitT2 (t6_26) (t6_27))))) (.splitT2 (.splitR4 (t6_28) (.splitT3 (t6_29) (t6_30))) (.splitT3 (t6_31) (t6_32)))) (.splitT4 (.splitT2 (.splitR4 (t6_33) (.splitR2 (t6_34) (.splitT4 (t6_35) (t6_36)))) (.splitR2 (.splitT2 (t6_37) (t6_38)) (.splitT2 (t6_39) (t6_40)))) (.splitT2 (t6_41) (.splitR4 (t6_42) (.splitT4 (t6_43) (t6_44)))))) (.splitT3 (t6_45) (.splitT2 (t6_46) (t6_47))))) (t6_48)
